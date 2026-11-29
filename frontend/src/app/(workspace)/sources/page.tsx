@@ -29,7 +29,7 @@ export default async function SourcesPage() {
             <ul className="grid gap-3 sm:grid-cols-3">
               {coverage.collections.map((c) => (
                 <li key={c.label}>
-                  <Card className={cn("h-full px-4 py-3", !c.available && "border-dashed bg-canvas")}>
+                  <Card className={cn("h-full px-4 py-3", !c.available && "border-dashed border-border-strong")}>
                     <p className="text-sm font-semibold text-ink">{c.label}</p>
                     <p className={cn("mt-1 text-[13px]", c.available ? "text-muted" : "text-unverified")}>{c.detail}</p>
                   </Card>

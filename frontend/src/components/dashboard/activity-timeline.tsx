@@ -33,7 +33,7 @@ export function ActivityTimeline({ events, reports }: { events: ActivityEvent[];
     );
   }
   return (
-    <Card className="px-4 py-2">
+    <Card className="max-h-[38rem] overflow-y-auto px-5 py-3">
       <ol>
         {events.map((event, i) => {
           const item = reports.find((r) => r.report.id === event.reportId);

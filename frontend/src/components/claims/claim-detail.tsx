@@ -24,7 +24,7 @@ function ChainStep({ step, label, question, children, last }: { step: number; la
   return (
     <section aria-labelledby={`step-${step}`} className="relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4">
       <div className="flex flex-col items-center">
-        <span className="flex size-7 items-center justify-center rounded-full bg-white text-xs font-semibold text-black" aria-hidden>
+        <span className="flex size-7 items-center justify-center rounded-full bg-ocean-deep text-xs font-semibold text-pearl" aria-hidden>
           {step}
         </span>
         {!last && <span className="mt-1 w-px flex-1 bg-border" aria-hidden />}
@@ -42,7 +42,7 @@ function ChainStep({ step, label, question, children, last }: { step: number; la
 
 function SecondaryPanel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details open className="group rounded-card border border-border bg-surface [&_summary::-webkit-details-marker]:hidden">
+    <details open className="group glass-plain rounded-card [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-semibold text-ink">
         {title}
         <span className="text-xs font-normal text-muted group-open:hidden">Show</span>
@@ -115,7 +115,7 @@ export function ClaimDetail({ bundle, claim }: { bundle: ReportBundle; claim: Cl
                   <div key={citation.id} className="space-y-3">
                     {citations.length > 1 && <p className="eyebrow">Citation {citation.index}</p>}
                     <p className="text-[13px] text-muted">
-                      As written: <span className="font-mono text-[12.5px] text-ink/85">{citation.rawText}</span>
+                      As written: <span className="font-mono text-[12.5px] text-ink">{citation.rawText}</span>
                     </p>
                     {authority && <CitationCard authority={authority} citation={citation} />}
                     {citation.resolution === "not_found" && (
@@ -172,14 +172,14 @@ export function ClaimDetail({ bundle, claim }: { bundle: ReportBundle; claim: Cl
         </ChainStep>
 
         <ChainStep step={4} label="Reason" question="Why this status">
-          <div className="rounded-card border border-border bg-surface p-4">
+          <div className="glass-plain rounded-card p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[15px] font-semibold text-ink">Why {meta.label}?</p>
               <Badge tone="primary">System-generated reasoning</Badge>
             </div>
             <ul className="mt-3 space-y-2">
               {claim.reason.map((sentence, i) => (
-                <li key={i} className="text-sm leading-relaxed text-ink/90">
+                <li key={i} className="text-sm leading-relaxed text-ink">
                   {sentence.text}{" "}
                   {sentence.evidenceIds.length === 0 ? (
                     <Badge className="align-middle">No linked evidence</Badge>
@@ -193,7 +193,7 @@ export function ClaimDetail({ bundle, claim }: { bundle: ReportBundle; claim: Cl
                         <a
                           key={id}
                           href={`#evidence-${id}`}
-                          className="mr-1 inline-flex items-center rounded border border-border bg-canvas px-1.5 align-middle font-mono text-[11.5px] text-ink/80 hover:border-primary hover:text-primary"
+                          className="mr-1 inline-flex items-center rounded border border-border bg-canvas px-1.5 align-middle font-mono text-[11.5px] text-ink hover:border-primary hover:text-primary"
                         >
                           {showName ? `${a?.shortTitle} ${label}` : label}
                         </a>
@@ -225,7 +225,7 @@ export function ClaimDetail({ bundle, claim }: { bundle: ReportBundle; claim: Cl
               Based on {authorityCount} {authorityCount === 1 ? "authority" : "authorities"} · {evidence.length} {evidence.length === 1 ? "passage" : "passages"}
               {asOf && ` · Sources as of ${asOf}`}
             </p>
-            <p className="mt-2 text-[13px] font-medium text-ink/80">{RU_STATUS}</p>
+            <p className="mt-2 text-[13px] font-medium text-ink">{RU_STATUS}</p>
           </div>
         </ChainStep>
       </div>

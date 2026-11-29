@@ -14,6 +14,7 @@ from .db import connection
 
 COVERED = {"INSC", "SCR"}
 NAME_MATCH = 0.45  # pg_trgm similarity at which a case name counts as matching
+BY_NAME_MATCH = 0.5  # stricter: name + year is the only evidence when the reporter itself can't be checked
 
 
 def _authority(conn, authority_id: int) -> dict:
@@ -67,9 +68,42 @@ def _name_check(conn, name: str | None, authority: dict) -> dict:
     return {"key": "case_name", "result": result, "label": label, "asCited": name, "inSource": authority["title"], "similarity": round(sim, 2)}
 
 
+def _find_by_name(conn, name: str, year: int) -> dict | None:
+    """The judgment of that year whose title best matches the cited case name (exact year: a ±1 window
+    confuses e.g. the 2017 Puttaswamy privacy judgment with the 2018 Aadhaar one)."""
+    row = conn.execute(
+        """SELECT id, similarity(lower(title), lower(%(n)s)) AS s FROM authorities
+           WHERE kind = 'case' AND year = %(y)s AND lower(title) %% lower(%(n)s)
+           ORDER BY s DESC LIMIT 1""",
+        {"n": name, "y": year},
+    ).fetchone()
+    return _authority(conn, row["id"]) | {"similarity": row["s"]} if row and row["s"] >= BY_NAME_MATCH else None
+
+
 def check_citation(c: ParsedCitation, case_name: str | None) -> dict:
     out: dict = {"citation": c.display, "raw": c.raw, "reporter": c.reporter, "key": c.key}
     if c.reporter not in COVERED:
+        found = None
+        if case_name:
+            with connection() as conn:
+                found = _find_by_name(conn, case_name, c.year)
+        if found:
+            out.update(
+                resolution="located",
+                checks=[
+                    {"key": "existence", "result": "pass", "label": "Case found by name and year", "inSource": found["title"],
+                     "note": f"{c.reporter} reports are not in an open dataset, so the case was matched by name and year."},
+                    {"key": "case_name", "result": "pass", "label": "Case name matches", "asCited": case_name,
+                     "inSource": found["title"]},
+                    {"key": "court", "result": "pass", "label": "Correct court", "inSource": found["court"]},
+                    {"key": "year", "result": "pass", "label": "Correct year", "asCited": str(c.year), "inSource": str(found["year"])},
+                    {"key": "reference", "result": "not_checked", "label": "Reference not checked", "asCited": c.display,
+                     "inSource": found["neutral_citation"],
+                     "note": f"Volume and page cannot be checked without {c.reporter} data."},
+                ],
+                matches=[found],
+            )
+            return out
         out.update(
             resolution="not_checked",
             checks=[{"key": "existence", "result": "not_checked", "label": "Not checked",

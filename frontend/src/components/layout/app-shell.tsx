@@ -24,8 +24,8 @@ function SidebarLink({ item, collapsed, pathname, onNavigate }: { item: NavItem;
       aria-current={active ? "page" : undefined}
       aria-label={collapsed ? item.label : undefined}
       className={cn(
-        "flex h-9 items-center gap-3 rounded-md px-2.5 text-sm transition-colors",
-        active ? "bg-white/10 font-medium text-white" : "text-white/55 hover:bg-white/5 hover:text-white",
+        "lamp-side relative flex h-10 items-center gap-3 rounded-control px-3 text-sm transition-colors duration-200",
+        active ? "" : "font-medium text-ink hover:border-navy hover:bg-pearl",
         collapsed && "justify-center px-0",
       )}
     >
@@ -49,7 +49,7 @@ function SidebarBody({ collapsed, pathname, demo, onNavigate }: { collapsed: boo
         {PRIMARY_NAV.map((item) => (
           <SidebarLink key={item.href} item={item} collapsed={collapsed} pathname={pathname} onNavigate={onNavigate} />
         ))}
-        <div className="my-3 border-t border-white/10" role="separator" />
+        <div className="my-4 border-t-2 border-navy" role="separator" />
         <SidebarLink item={SETTINGS_NAV} collapsed={collapsed} pathname={pathname} onNavigate={onNavigate} />
       </nav>
       {demo && !collapsed && (
@@ -57,9 +57,9 @@ function SidebarBody({ collapsed, pathname, demo, onNavigate }: { collapsed: boo
           <Link
             href="/settings#data"
             onClick={onNavigate}
-            className="flex items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1.5 text-xs font-medium text-[#c4b5fd] hover:bg-accent/15"
+            className="flex items-center gap-2 rounded-control border-2 border-navy bg-ocean-deep px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-pearl uppercase shadow-brutal-sm"
           >
-            <span className="size-1.5 rounded-full bg-[#a78bfa]" aria-hidden />
+            <span className="size-1.5 bg-pearl" aria-hidden />
             Demo workspace
           </Link>
         </div>
@@ -97,17 +97,17 @@ export function AppShell({ children, searchIndex, demo, notifyOnComplete }: { ch
 
   return (
     <div className="flex min-h-dvh">
-      <a href="#main" className="sr-only z-[90] rounded-md bg-primary px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#main" className="sr-only z-[90] rounded-control bg-ocean-deep px-3 py-2 text-pearl focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
 
       <aside
         className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-black py-4 transition-[width] duration-200 lg:flex",
-          collapsed ? "w-16" : "w-60",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r-2 border-navy bg-silver py-5 transition-[width] duration-200 ease-glass lg:flex",
+          collapsed ? "w-[72px]" : "w-64",
         )}
       >
-        <Link href="/dashboard" className={cn("mb-6 flex px-4", collapsed && "justify-center px-0")} aria-label="AI Legal Integrity — Dashboard">
+        <Link href="/dashboard" className={cn("mb-8 flex h-10 items-center px-5", collapsed && "justify-center px-0")} aria-label="AI Legal Integrity — Dashboard">
           <Wordmark collapsed={collapsed} />
         </Link>
         <SidebarBody collapsed={collapsed} pathname={pathname} demo={demo} />
@@ -115,7 +115,7 @@ export function AppShell({ children, searchIndex, demo, notifyOnComplete }: { ch
           <button
             type="button"
             onClick={toggleCollapsed}
-            className={cn("flex h-9 items-center gap-3 rounded-md px-2.5 text-sm text-white/55 hover:bg-white/5 hover:text-white", collapsed && "px-2.5")}
+            className={cn("flex h-10 w-full items-center gap-3 rounded-control border-2 border-transparent px-3 text-sm font-medium text-ink hover:border-navy hover:bg-pearl", collapsed && "w-auto")}
           >
             {collapsed ? <PanelLeftOpen className="size-[18px]" aria-hidden /> : <PanelLeftClose className="size-[18px]" aria-hidden />}
             {collapsed ? <span className="sr-only">Expand sidebar</span> : "Collapse sidebar"}
@@ -124,23 +124,23 @@ export function AppShell({ children, searchIndex, demo, notifyOnComplete }: { ch
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-black/80 px-4 backdrop-blur-md md:px-6">
+        <header className="glass-frosted sticky top-0 z-30 flex h-16 items-center gap-4 border-b-2 px-4 md:px-8">
           <RadixDialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
             <RadixDialog.Trigger asChild>
-              <button type="button" aria-label="Open menu" className="-ml-1 rounded-md p-1.5 text-ink hover:bg-white/8 lg:hidden">
+              <button type="button" aria-label="Open menu" className="-ml-1 flex size-10 items-center justify-center rounded-control text-ink hover:bg-raised lg:hidden">
                 <Menu className="size-5" aria-hidden />
               </button>
             </RadixDialog.Trigger>
             <RadixDialog.Portal>
-              <RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/60 lg:hidden" />
+              <RadixDialog.Overlay className="glass-scrim fixed inset-0 z-50 lg:hidden" />
               <RadixDialog.Content
                 aria-describedby={undefined}
-                className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-border bg-black py-4 motion-safe:animate-[sheet-left_200ms_ease-out] lg:hidden"
+                className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r-2 border-navy bg-silver py-5 motion-safe:animate-[sheet-left_200ms_ease-out] lg:hidden"
               >
                 <RadixDialog.Title className="sr-only">Menu</RadixDialog.Title>
                 <div className="mb-6 flex items-center justify-between px-4">
                   <Wordmark />
-                  <RadixDialog.Close aria-label="Close menu" className="rounded-md p-1 text-white/70 hover:text-white">
+                  <RadixDialog.Close aria-label="Close menu" className="flex size-10 items-center justify-center rounded-control text-ink hover:bg-raised hover:text-ink">
                     <X className="size-5" aria-hidden />
                   </RadixDialog.Close>
                 </div>
@@ -156,7 +156,7 @@ export function AppShell({ children, searchIndex, demo, notifyOnComplete }: { ch
             <span
               tabIndex={0}
               aria-label="Demo user"
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-navy-800 text-xs font-semibold text-white"
+              className="flex size-9 shrink-0 items-center justify-center rounded-control border-2 border-navy bg-ocean-deep font-mono text-xs font-bold text-pearl shadow-brutal-sm"
             >
               DU
             </span>
@@ -164,11 +164,11 @@ export function AppShell({ children, searchIndex, demo, notifyOnComplete }: { ch
         </header>
 
         <BackgroundJobsWatcher enabled={notifyOnComplete} />
-        <main id="main" className="flex-1 pb-20 lg:pb-0">
+        <main id="main" className="flex-1 pb-24 lg:pb-0">
           {children}
         </main>
 
-        <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-black/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-30 glass-frosted border-t-2 pb-[env(safe-area-inset-bottom)] lg:hidden">
           <ul className="grid grid-cols-4">
             {PRIMARY_NAV.map((item) => {
               const active = isActive(item, pathname);
@@ -177,7 +177,7 @@ export function AppShell({ children, searchIndex, demo, notifyOnComplete }: { ch
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={cn("flex h-14 flex-col items-center justify-center gap-1 text-[11px]", active ? "font-medium text-white" : "text-subtle")}
+                    className={cn("lamp-tab flex h-16 flex-col items-center justify-center gap-1 font-mono text-[10px] font-semibold tracking-[0.06em] uppercase", active ? "" : "text-ink")}
                   >
                     <item.icon className="size-5" aria-hidden />
                     {item.mobileLabel}

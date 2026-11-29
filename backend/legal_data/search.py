@@ -19,9 +19,11 @@ class SearchFilters:
     kind: str | None = None
     year_from: int | None = None
     year_to: int | None = None
+    authority_id: int | None = None
 
 
 _FILTER_SQL = """
+    (%(authority_id)s::bigint IS NULL OR a.id = %(authority_id)s) AND
     (%(dataset)s::text IS NULL OR a.dataset_id = %(dataset)s)
     AND (%(kind)s::text IS NULL OR a.kind = %(kind)s)
     AND (%(year_from)s::int IS NULL OR a.year >= %(year_from)s)
@@ -30,7 +32,7 @@ _FILTER_SQL = """
 
 
 def _params(f: SearchFilters, **extra) -> dict:
-    return {"dataset": f.dataset, "kind": f.kind, "year_from": f.year_from, "year_to": f.year_to, "n": CANDIDATES, **extra}
+    return {"dataset": f.dataset, "kind": f.kind, "year_from": f.year_from, "year_to": f.year_to, "authority_id": f.authority_id, "n": CANDIDATES, **extra}
 
 
 def search(query: str, filters: SearchFilters | None = None, limit: int = 10, use_vectors: bool = True) -> list[dict]:

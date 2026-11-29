@@ -56,7 +56,7 @@ function NodeDetails({
         {kind}
         <p className="text-sm font-semibold text-ink">Claim {claim.index}</p>
         <StatusBadge status={claim.status} size="sm" />
-        <p className="text-sm text-ink/85">{claim.text}</p>
+        <p className="text-sm text-ink">{claim.text}</p>
         <ButtonLink href={`/reports/${reportId}/graph?focus=${claim.index}&claim=${claim.index}`} variant="secondary" size="sm">
           Open Claim
         </ButtonLink>
@@ -214,7 +214,7 @@ export function EvidenceGraphView() {
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           {isDesktop && (
-            <div role="group" aria-label="Graph mode" className="inline-flex rounded-control border border-border-strong bg-surface p-0.5">
+            <div role="group" aria-label="Graph mode" className="glass-plain inline-flex gap-1 rounded-card p-1">
               {(["focused", "report"] as const).map((m) => (
                 <button
                   key={m}
@@ -224,7 +224,7 @@ export function EvidenceGraphView() {
                     setMode(m);
                     setSelected(null);
                   }}
-                  className={cn("h-8 rounded-[5px] px-3 text-[13px] font-medium", mode === m ? "bg-white text-black" : "text-ink hover:bg-white/8")}
+                  className={cn("lamp-tab h-9 rounded-[3px] px-4 text-[13px] font-semibold", mode === m ? "" : "text-muted hover:text-ink")} data-active={mode === m}
                 >
                   {m === "focused" ? "Focused claim" : "All claims"}
                 </button>
@@ -270,8 +270,8 @@ export function EvidenceGraphView() {
             <label
               key={f}
               className={cn(
-                "flex h-8 cursor-pointer items-center gap-2 rounded-full border px-3 text-[13px]",
-                filters.has(f) ? "border-ink/30 bg-surface text-ink" : "border-border bg-canvas text-subtle line-through",
+                "flex h-8 cursor-pointer items-center gap-2 rounded-[3px] border-2 px-3 text-[13px]",
+                filters.has(f) ? "border-ink bg-surface text-ink" : "border-border bg-canvas text-subtle line-through",
               )}
             >
               <input type="checkbox" checked={filters.has(f)} onChange={() => toggleFilter(f)} className="size-3.5 accent-primary" />
@@ -295,7 +295,7 @@ export function EvidenceGraphView() {
         </Card>
       ) : (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="overflow-hidden rounded-card border border-border bg-surface">
+          <div className="overflow-hidden glass-plain rounded-card">
           <div className="relative h-[600px]">
             {allFiltered ? (
               <EmptyState
@@ -323,7 +323,7 @@ export function EvidenceGraphView() {
             )}
           </div>
             {showLegend && !allFiltered && (
-              <div className="border-t border-border bg-canvas/60 px-4 py-3">
+              <div className="border-t border-border bg-canvas px-4 py-3">
                 <p className="eyebrow mb-1.5">Legend</p>
                 <GraphLegend />
               </div>

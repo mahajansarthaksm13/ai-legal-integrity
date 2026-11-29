@@ -75,10 +75,10 @@ function SectionHead({ id, title, subtitle, action }: { id: string; title: React
   return (
     <div className="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
-        <h2 id={id} className="display text-[34px] text-white md:text-[48px]">
+        <h2 id={id} className="display text-[34px] text-ink md:text-[48px]">
           {title}
         </h2>
-        {subtitle && <p className="mt-4 text-[17px] leading-relaxed text-white/55">{subtitle}</p>}
+        {subtitle && <p className="mt-4 text-[17px] leading-relaxed text-ink">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -87,7 +87,7 @@ function SectionHead({ id, title, subtitle, action }: { id: string; title: React
 
 function MoreLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-white">
+    <Link href={href} className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-ink">
       {children}
       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
     </Link>
@@ -97,7 +97,7 @@ function MoreLink({ href, children }: { href: string; children: ReactNode }) {
 function StatusPill({ status, className }: { status: keyof typeof STATUS_META; className?: string }) {
   const meta = STATUS_META[status];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[12px] font-medium whitespace-nowrap", meta.bg, meta.text, meta.border, className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-[3px] border-2 px-2 py-0.5 text-[12px] font-medium whitespace-nowrap", meta.bg, meta.text, meta.border, className)}>
       <StatusIcon status={status} className="size-3.5" />
       {meta.label}
     </span>
@@ -107,15 +107,15 @@ function StatusPill({ status, className }: { status: keyof typeof STATUS_META; c
 /** Large product card: a visual on top, then title, description and a link. */
 function FeatureCard({ visual, title, body, href, cta, label }: { visual: ReactNode; title: string; body: string; href: string; cta: string; label: string }) {
   return (
-    <article className="panel overflow-hidden p-2.5">
-      <div className="relative overflow-hidden rounded-[18px] border border-white/5 bg-[#0c0c0c] p-5 md:p-8">
+    <article className="panel glass-interactive overflow-hidden p-2.5">
+      <div className="relative overflow-hidden rounded-[18px] border border-border-strong bg-surface p-5 md:p-8">
         <p className="mb-4 text-[12px] font-medium text-primary">{label}</p>
         {visual}
       </div>
       <div className="flex flex-col gap-5 px-5 pt-6 pb-5 md:flex-row md:items-end md:justify-between md:px-6">
         <div className="max-w-xl">
-          <h3 className="text-[19px] font-medium text-white">{title}</h3>
-          <p className="mt-1 text-[17px] leading-relaxed text-white/55">{body}</p>
+          <h3 className="text-[19px] font-medium text-ink">{title}</h3>
+          <p className="mt-1 text-[17px] leading-relaxed text-ink">{body}</p>
         </div>
         <MoreLink href={href}>{cta}</MoreLink>
       </div>
@@ -133,27 +133,27 @@ function HeroInput({ bundle }: { bundle: ReportBundle }) {
       <div aria-hidden className="glow pointer-events-none absolute inset-0" />
       <div role="img" aria-label="Preview: a legal document submitted for verification, with results by status" className="relative mx-auto max-w-[460px]">
         <div className="flex items-center gap-3" aria-hidden>
-          <div className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#1a1d2e]/80 px-4 text-white/90 backdrop-blur">
-            <FileText className="size-4 shrink-0 text-white/60" />
+          <div className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-[14px] border border-border-strong bg-surface px-4 text-ink">
+            <FileText className="size-4 shrink-0 text-ink" />
             <span className="truncate text-[15px]">{bundle.document.name}</span>
-            <ChevronDown className="ml-auto size-4 shrink-0 text-white/50" />
+            <ChevronDown className="ml-auto size-4 shrink-0 text-ink" />
           </div>
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-[14px] border border-white/10 bg-[#1a1d2e]/80 text-white/70">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-[14px] border border-border-strong bg-surface text-ink">
             <Plus className="size-5" />
           </span>
         </div>
-        <div className="my-4 h-px bg-white/10" aria-hidden />
-        <div aria-hidden className="glow-ring rounded-[18px] bg-[#141a3a]/90 p-4 backdrop-blur">
-          <p className="line-clamp-3 min-h-[72px] text-[15px] leading-relaxed text-white/45">{sample}</p>
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-            <span className="flex items-center gap-1 text-[14px] text-white/55">
+        <div className="my-4 h-px bg-raised" aria-hidden />
+        <div aria-hidden className="glow-ring rounded-[18px] p-4">
+          <p className="line-clamp-3 min-h-[72px] text-[15px] leading-relaxed text-ink">{sample}</p>
+          <div className="mt-4 flex items-center justify-between border-t border-border-strong pt-3">
+            <span className="flex items-center gap-1 text-[14px] text-ink">
               PDF · DOCX · Text <ChevronDown className="size-3.5" />
             </span>
             <span className="flex gap-1.5">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-white/70">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-raised text-ink">
                 <Paperclip className="size-4" />
               </span>
-              <span className="flex size-8 items-center justify-center rounded-lg bg-white text-black">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-ocean-deep text-pearl">
                 <ArrowUp className="size-4" />
               </span>
             </span>
@@ -161,15 +161,15 @@ function HeroInput({ bundle }: { bundle: ReportBundle }) {
         </div>
         <ul className="mt-6 flex flex-wrap justify-center gap-2">
           {STATUS_ORDER.map((s) => (
-            <li key={s} className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[12.5px] text-white/80 backdrop-blur">
+            <li key={s} className="flex items-center gap-1.5 rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[12.5px] text-ink">
               <StatusIcon status={s} className={cn("size-3.5", STATUS_META[s].text)} />
               {STATUS_META[s].label}
-              <span className="text-white/45 tabular-nums">{counts[s]}</span>
+              <span className="text-ink tabular-nums">{counts[s]}</span>
             </li>
           ))}
         </ul>
       </div>
-      <span className="absolute right-4 bottom-4 rounded-md border border-accent/30 bg-accent/15 px-2 py-0.5 text-[11.5px] font-medium text-[#c4b5fd]">Demo Data</span>
+      <span className="absolute right-4 bottom-4 rounded-md border border-border-strong bg-surface px-2 py-0.5 text-[11.5px] font-medium text-ink">Demo Data</span>
     </div>
   );
 }
@@ -177,8 +177,8 @@ function HeroInput({ bundle }: { bundle: ReportBundle }) {
 function ClaimsVisual({ bundle }: { bundle: ReportBundle }) {
   const claims = bundle.claims.slice(0, 5);
   return (
-    <div className="overflow-hidden rounded-xl border border-white/8 bg-black/60">
-      <div className="grid grid-cols-[36px_1fr_auto] gap-3 border-b border-white/8 px-4 py-2.5 text-[12px] text-white/40">
+    <div className="overflow-hidden rounded-xl border border-border-strong bg-surface">
+      <div className="grid grid-cols-[36px_1fr_auto] gap-3 border-b border-border-strong px-4 py-2.5 text-[12px] text-ink">
         <span>#</span>
         <span>Claim</span>
         <span>Status</span>
@@ -187,10 +187,10 @@ function ClaimsVisual({ bundle }: { bundle: ReportBundle }) {
         {claims.map((c, i) => (
           <li
             key={c.id}
-            className={cn("grid grid-cols-[36px_1fr_auto] items-center gap-3 border-b border-white/5 px-4 py-3 last:border-0", i === 1 && "bg-primary/10 ring-1 ring-primary/40 ring-inset")}
+            className={cn("grid grid-cols-[36px_1fr_auto] items-center gap-3 border-b border-border-strong px-4 py-3 last:border-0", i === 1 && "bg-raised")}
           >
-            <span className="font-mono text-[12px] text-white/40">{c.index}</span>
-            <span className="truncate text-[14px] text-white/85">{c.text}</span>
+            <span className="font-mono text-[12px] text-ink">{c.index}</span>
+            <span className="truncate text-[14px] text-ink">{c.text}</span>
             <StatusPill status={c.status} className="max-sm:hidden" />
             <StatusIcon status={c.status} className={cn("size-4 sm:hidden", STATUS_META[c.status].text)} />
           </li>
@@ -205,16 +205,16 @@ function CitationVisual({ bundle }: { bundle: ReportBundle }) {
   if (!citation) return null;
   return (
     <div className="grid gap-4 md:grid-cols-[1fr_1.1fr]">
-      <div className="rounded-xl border border-white/8 bg-black/60 p-4">
-        <p className="text-[12px] text-white/40">As cited</p>
-        <p className="mt-2 font-mono text-[13px] leading-relaxed text-white/85">{citation.rawText}</p>
+      <div className="rounded-xl border border-border-strong bg-surface p-4">
+        <p className="text-[12px] text-ink">As cited</p>
+        <p className="mt-2 font-mono text-[13px] leading-relaxed text-ink">{citation.rawText}</p>
       </div>
-      <ul className="rounded-xl border border-white/8 bg-black/60 p-2">
+      <ul className="rounded-xl border border-border-strong bg-surface p-2">
         {citation.checks.slice(0, 6).map((check) => {
           const meta = CHECK_RESULT_META[check.result];
           return (
             <li key={check.key} className="flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-[13.5px]">
-              <span className="text-white/80">{checkLabel(check)}</span>
+              <span className="text-ink">{checkLabel(check)}</span>
               <span className={cn("font-mono text-[12px]", meta.className)}>
                 {meta.symbol} <span className="sr-only">{meta.label}</span>
               </span>
@@ -236,12 +236,12 @@ function EvidenceVisual({ bundle }: { bundle: ReportBundle }) {
   const before = at >= 0 ? paragraph.text.slice(Math.max(0, at - 160), at) : "";
   const after = at >= 0 ? paragraph.text.slice(at + evidence.highlight.length, at + evidence.highlight.length + 140) : "";
   return (
-    <div className="rounded-xl border border-white/8 bg-black/60">
-      <div className="flex items-center justify-between gap-3 border-b border-white/8 px-4 py-2.5">
-        <span className="truncate text-[13px] text-white/70">{authority.title}</span>
-        <span className="shrink-0 font-mono text-[12px] text-white/45">{paragraph.label}</span>
+    <div className="rounded-xl border border-border-strong bg-surface">
+      <div className="flex items-center justify-between gap-3 border-b border-border-strong px-4 py-2.5">
+        <span className="truncate text-[13px] text-ink">{authority.title}</span>
+        <span className="shrink-0 font-mono text-[12px] text-ink">{paragraph.label}</span>
       </div>
-      <p className="border-l-2 border-primary px-5 py-5 font-serif text-[16px] leading-[1.8] text-white/60">
+      <p className="border-l-2 border-primary px-5 py-5 font-serif text-[16px] leading-[1.8] text-ink">
         {before && "…"}
         {before}
         <mark className="rounded-sm bg-highlight px-0.5 text-highlight-text">{evidence.highlight}</mark>
@@ -262,36 +262,36 @@ function ChainPanel({ bundle }: { bundle: ReportBundle }) {
   const evidence = claimEvidence(bundle, claim)[0];
   return (
     <aside aria-label={`Worked example: claim ${claim.index}`} className="panel flex flex-col gap-3 p-2.5 lg:sticky lg:top-24">
-      <div className="rounded-[16px] border border-white/8 bg-white/[0.04] p-3.5">
+      <div className="rounded-[16px] border border-border-strong bg-raised p-3.5">
         <p className="mb-1.5 flex items-center gap-2 text-[12px]">
-          <span className="rounded bg-primary/15 px-1.5 py-0.5 font-medium text-primary">Claim {claim.index}</span>
-          <span className="rounded border border-accent/30 bg-accent/15 px-1.5 py-0.5 font-medium text-[#c4b5fd]">Demo Data</span>
+          <span className="rounded bg-ocean-deep px-1.5 py-0.5 font-medium text-pearl">Claim {claim.index}</span>
+          <span className="rounded border border-border-strong bg-surface px-1.5 py-0.5 font-medium text-ink">Demo Data</span>
         </p>
-        <p className="text-[14px] leading-snug font-medium text-white">{claim.text}</p>
+        <p className="text-[14px] leading-snug font-medium text-ink">{claim.text}</p>
       </div>
       <div className="space-y-3 px-1.5 text-[13.5px] leading-relaxed">
-        <p className="text-white/40">Checking against available sources…</p>
+        <p className="text-ink">Checking against available sources…</p>
         <div>
-          <p className="text-[11.5px] tracking-[0.08em] text-white/40 uppercase">Authority</p>
-          <p className="mt-1 font-mono text-[12.5px] text-white/80">
+          <p className="text-[11.5px] tracking-[0.08em] text-ink uppercase">Authority</p>
+          <p className="mt-1 font-mono text-[12.5px] text-ink">
             {authority?.shortTitle ?? authority?.title} · {authority?.citation} · {paragraph?.label}
           </p>
         </div>
         {evidence && (
           <div>
-            <p className="text-[11.5px] tracking-[0.08em] text-white/40 uppercase">Evidence</p>
+            <p className="text-[11.5px] tracking-[0.08em] text-ink uppercase">Evidence</p>
             <p className="mt-1 font-serif text-[14.5px] text-highlight-text">“…{evidence.highlight}”</p>
           </div>
         )}
         <div>
-          <p className="text-[11.5px] tracking-[0.08em] text-white/40 uppercase">Reason</p>
-          <p className="mt-1 text-white/75">{claim.reason[claim.reason.length - 1]?.text}</p>
+          <p className="text-[11.5px] tracking-[0.08em] text-ink uppercase">Reason</p>
+          <p className="mt-1 text-ink">{claim.reason[claim.reason.length - 1]?.text}</p>
         </div>
       </div>
-      <div className="rounded-[16px] border border-white/8 bg-white/[0.04] p-3.5">
+      <div className="rounded-[16px] border border-border-strong bg-raised p-3.5">
         <div className="flex items-center justify-between">
-          <p className="text-[13px] font-medium text-white">Status</p>
-          <Link href={claimHref(DEMO_REPORT_ID, claim)} className="rounded-md bg-white/10 px-2 py-0.5 text-[12px] text-white/70 hover:bg-white/15 hover:text-white">
+          <p className="text-[13px] font-medium text-ink">Status</p>
+          <Link href={claimHref(DEMO_REPORT_ID, claim)} className="rounded-md bg-raised px-2 py-0.5 text-[12px] text-ink hover:bg-raised hover:text-ink">
             Open
           </Link>
         </div>
@@ -310,17 +310,17 @@ export default async function LandingPage() {
   const small = CAPABILITIES.slice(3);
 
   return (
-    <div className="min-h-dvh bg-black text-white">
-      <header className="sticky top-0 z-30 bg-black/80 backdrop-blur-md">
+    <div className="min-h-dvh text-ink">
+      <header className="glass-frosted sticky top-0 z-30 border-b-2">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-8 px-4 md:px-6">
           <Link href="/" aria-label="AI Legal Integrity — Home">
             <Wordmark />
           </Link>
           <nav aria-label="Primary" className="hidden flex-1 md:block">
-            <ul className="flex gap-6 text-[15px] text-white/75">
+            <ul className="flex gap-6 text-[15px] text-ink">
               {NAV.map(([label, href]) => (
                 <li key={href}>
-                  <a href={href} className="transition-colors hover:text-white">
+                  <a href={href} className="transition-colors hover:text-ink">
                     {label}
                   </a>
                 </li>
@@ -328,7 +328,7 @@ export default async function LandingPage() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-4">
-            <Link href={DEMO_HREF} className="hidden text-[15px] text-white/60 transition-colors hover:text-white sm:inline">
+            <Link href={DEMO_HREF} className="hidden text-[15px] text-ink transition-colors hover:text-ink sm:inline">
               Explore Demo
             </Link>
             <ButtonLink href="/verify/new" size="sm">
@@ -340,38 +340,41 @@ export default async function LandingPage() {
 
       <main>
         {/* S1 — Hero */}
-        <section className="mx-auto max-w-[1240px] px-4 pt-16 md:px-6 md:pt-28" aria-labelledby="hero-title">
-          <h1 id="hero-title" className="display max-w-[920px] text-[38px] md:text-[56px]">
+        <section className="mx-auto max-w-[1240px] px-4 pt-12 md:px-6 md:pt-20" aria-labelledby="hero-title">
+          <div className="grid gap-8 border-t-[6px] border-navy pt-6 lg:grid-cols-12 lg:gap-10">
+          <h1 id="hero-title" className="display-wide text-[40px] text-ink sm:text-[56px] lg:col-span-8 lg:text-[92px]">
             {PRODUCT_NAME}
-            <span className="block text-white/45">{TAGLINE}</span>
           </h1>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="block-ocean flex flex-col justify-between gap-8 rounded-card border-2 border-navy p-6 shadow-brutal lg:col-span-4 lg:mt-3">
+            <p className="font-display text-[24px] leading-tight font-bold tracking-[-0.02em] md:text-[28px]">{TAGLINE}</p>
+            <p className="border-t-2 border-pearl pt-4 text-[15px] leading-relaxed">
+              Check each legal claim and citation in a document against available authoritative sources. Every result shows the authority, the evidence and the reason behind it.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 lg:col-span-12">
             <ButtonLink href="/verify/new">Verify a Document</ButtonLink>
             <ButtonLink href={DEMO_HREF} variant="inverse">
               Explore Demo
             </ButtonLink>
-            <Link href="#how-it-works" className="group ml-auto hidden items-center gap-1.5 text-[15px] md:inline-flex">
-              <span className="font-medium text-white">Pipeline:</span>
-              <span className="text-white/55 group-hover:text-white">How it works</span>
-              <ArrowRight className="size-4 text-white/55" aria-hidden />
+            <Link href="#how-it-works" className="group inline-flex h-10 items-center gap-1.5 px-2 font-mono text-[12px] font-semibold tracking-[0.08em] text-ink uppercase underline decoration-2 underline-offset-4">
+              How it works
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/50">
-            Check each legal claim and citation in a document against available authoritative sources. Every result shows the authority, the evidence and the reason behind it.
-          </p>
-          <div className="mt-12">{bundle && <HeroInput bundle={bundle} />}</div>
+          <div className="w-full lg:col-span-12">{bundle && <HeroInput bundle={bundle} />}</div>
+          </div>
         </section>
 
         {/* Data sources */}
         <section className="mx-auto max-w-[1240px] px-4 py-20 md:px-6 md:py-28" aria-labelledby="data-title">
-          <h2 id="data-title" className="mb-10 text-center text-[14px] text-white/45">
+          <h2 id="data-title" className="mb-10 text-center text-[14px] text-ink">
             Built on open Indian legal data
           </h2>
           <ul className="mx-auto grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {DATASETS.map((d) => (
               <li key={d.name} className="flex flex-col items-center text-center">
-                <span className={cn("text-white", d.className)}>{d.name}</span>
-                <span className="mt-1.5 text-[12px] text-white/40">{d.detail}</span>
+                <span className={cn("text-ink", d.className)}>{d.name}</span>
+                <span className="mt-1.5 text-[12px] text-ink">{d.detail}</span>
               </li>
             ))}
           </ul>
@@ -385,21 +388,21 @@ export default async function LandingPage() {
               <>
                 AI can draft legal text.
                 <br />
-                <span className="text-white/45">It cannot vouch for it.</span>
+                <span className="text-ink">It cannot vouch for it.</span>
               </>
             }
             subtitle="AI-assisted research saves time, but its output must be checked before it is relied on."
           />
           <ul className="grid gap-3 md:grid-cols-3">
             {PROBLEMS.map((p, i) => (
-              <li key={p.title} className="panel p-6 md:p-7">
-                <span className="font-mono text-[12px] text-white/35">0{i + 1}</span>
+              <li key={p.title} className="panel glass-interactive p-6 md:p-7">
+                <span className="font-mono text-[12px] text-ink">0{i + 1}</span>
                 <h3 className="mt-8 text-[19px] font-medium tracking-[-0.01em]">{p.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/55">{p.body}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink">{p.body}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-8 max-w-2xl text-[15px] text-white/60">Checking each of these by hand is slow. The platform performs the first pass and shows its evidence.</p>
+          <p className="mt-8 max-w-2xl text-[15px] text-ink">Checking each of these by hand is slow. The platform performs the first pass and shows its evidence.</p>
         </section>
 
         {/* S4 — Capabilities */}
@@ -449,12 +452,12 @@ export default async function LandingPage() {
                 />
                 <ul className="grid gap-4 md:grid-cols-2">
                   {small.map((c) => (
-                    <li key={c.title} className="panel flex flex-col p-6 md:p-7">
-                      <c.icon className="size-5 text-white/70" aria-hidden />
+                    <li key={c.title} className="panel glass-interactive flex flex-col p-6 md:p-7">
+                      <c.icon className="size-5 text-ink" aria-hidden />
                       <h3 className="mt-10 text-[19px] font-medium">{c.title}</h3>
-                      <p className="mt-1 flex-1 text-[15px] leading-relaxed text-white/55">{c.body}</p>
-                      <p className="mt-5 text-[14px] text-white/80">
-                        <span className="text-white/40">Answers: </span>
+                      <p className="mt-1 flex-1 text-[15px] leading-relaxed text-ink">{c.body}</p>
+                      <p className="mt-5 text-[14px] text-ink">
+                        <span className="text-ink">Answers: </span>
                         {c.answers}
                       </p>
                     </li>
@@ -471,10 +474,10 @@ export default async function LandingPage() {
           <SectionHead id="how-title" title="How verification works" subtitle="Every document passes through the same traceable pipeline." />
           <RevealList className="panel grid gap-px overflow-hidden p-0 md:grid-cols-5">
             {STAGES.map((s, i) => (
-              <div key={s.title} className="relative h-full border-white/8 p-6 max-md:border-b md:border-r md:last:border-r-0">
-                <span className="flex size-8 items-center justify-center rounded-full border border-white/15 font-mono text-[12px] text-white/70">{i + 1}</span>
+              <div key={s.title} className="relative h-full border-border-strong p-6 max-md:border-b md:border-r md:last:border-r-0">
+                <span className="flex size-8 items-center justify-center rounded-full border border-border-strong font-mono text-[12px] text-ink">{i + 1}</span>
                 <h3 className="mt-8 text-[16px] font-medium">{s.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-white/50">{s.body}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-ink">{s.body}</p>
               </div>
             ))}
           </RevealList>
@@ -488,7 +491,7 @@ export default async function LandingPage() {
               <>
                 Every result follows
                 <br />
-                <span className="text-white/45">the same chain.</span>
+                <span className="text-ink">the same chain.</span>
               </>
             }
             subtitle="Claim, authority, evidence, reason, status. In that order, every time."
@@ -498,10 +501,10 @@ export default async function LandingPage() {
               <div key={c.title} className="panel h-full p-6">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[12px] text-primary">0{i + 1}</span>
-                  {i < CHAIN.length - 1 && <span className="h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent" aria-hidden />}
+                  {i < CHAIN.length - 1 && <span className="h-px flex-1 bg-gradient-to-r from-primary to-transparent" aria-hidden />}
                 </div>
                 <h3 className="display mt-8 text-[24px]">{c.title}</h3>
-                <p className="mt-2 text-[14px] text-white/55">{c.body}</p>
+                <p className="mt-2 text-[14px] text-ink">{c.body}</p>
               </div>
             ))}
           </RevealList>
@@ -513,23 +516,23 @@ export default async function LandingPage() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {STATUS_ORDER.map((s) => (
               <li key={s} className="panel relative overflow-hidden p-6">
-                <span aria-hidden className={cn("absolute inset-x-0 top-0 h-px opacity-70", STATUS_META[s].fill)} />
+                <span aria-hidden className={cn("absolute inset-x-0 top-0 h-px", STATUS_META[s].fill)} />
                 <span className={cn("inline-flex items-center gap-2 text-[16px] font-medium", STATUS_META[s].text)}>
                   <StatusIcon status={s} />
                   {STATUS_META[s].label}
                 </span>
-                <p className="mt-3 text-[14px] leading-relaxed text-white/55">{STATUS_META[s].definition}</p>
+                <p className="mt-3 text-[14px] leading-relaxed text-ink">{STATUS_META[s].definition}</p>
               </li>
             ))}
           </ul>
           <div className="mt-3 grid gap-3 lg:grid-cols-2">
-            <div className="panel p-6 md:p-7">
+            <div className="panel glass-interactive p-6 md:p-7">
               <h3 className="text-[19px] font-medium">Verification Coverage</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/55">
+              <p className="mt-2 text-[15px] leading-relaxed text-ink">
                 The share of claims that could be assessed against available sources. It measures how much could be checked, not how much is correct.
               </p>
             </div>
-            <ul className="panel space-y-3 p-6 text-[15px] text-white/70 md:p-7">
+            <ul className="panel space-y-3 p-6 text-[15px] text-ink md:p-7">
               {[
                 "Source text is always shown separately from system-generated reasoning.",
                 "Every result links to its source paragraph.",
@@ -548,13 +551,13 @@ export default async function LandingPage() {
         {/* S7 — Architecture */}
         <section className="mx-auto max-w-[1240px] px-4 pb-24 md:px-6 md:pb-32" aria-labelledby="arch-title">
           <SectionHead id="arch-title" title="How the platform is built" />
-          <ol className="panel divide-y divide-white/8 p-0">
+          <ol className="panel divide-y divide-border p-0">
             {LAYERS.map((l, i) => (
               <li key={l.title} className="grid gap-2 px-6 py-5 md:grid-cols-[48px_1fr_1.4fr_auto] md:items-center md:gap-6">
-                <span className="font-mono text-[12px] text-white/35">0{i + 1}</span>
+                <span className="font-mono text-[12px] text-ink">0{i + 1}</span>
                 <h3 className="text-[16px] font-medium">{l.title}</h3>
-                <p className="text-[14px] text-white/55">{l.body}</p>
-                <p className="w-fit rounded-md bg-white/8 px-2 py-1 font-mono text-[12px] text-white/70">{l.tech}</p>
+                <p className="text-[14px] text-ink">{l.body}</p>
+                <p className="w-fit rounded-md bg-raised px-2 py-1 font-mono text-[12px] text-ink">{l.tech}</p>
               </li>
             ))}
           </ol>
@@ -562,8 +565,8 @@ export default async function LandingPage() {
 
         {/* S8 — CTA band */}
         <section className="mx-auto max-w-[1240px] px-4 pb-24 md:px-6 md:pb-32" aria-labelledby="cta-title">
-          <div className="panel relative overflow-hidden px-6 py-20 text-center md:py-28">
-            <div aria-hidden className="glow pointer-events-none absolute inset-0 opacity-70" />
+          <div className="glass-highlight relative overflow-hidden rounded-sheet px-6 py-20 text-center md:py-28">
+            <div aria-hidden className="glow pointer-events-none absolute inset-0" />
             <h2 id="cta-title" className="display relative mx-auto max-w-3xl text-[34px] md:text-[56px]">
               Check the authorities before you rely on them.
             </h2>
@@ -578,26 +581,26 @@ export default async function LandingPage() {
 
         {/* S9 — Responsible use */}
         <section id="responsible-use" className="mx-auto max-w-[1240px] scroll-mt-16 px-4 pb-20 md:px-6" aria-labelledby="ru-title">
-          <div className="grid gap-4 border-t border-white/10 pt-10 md:grid-cols-[1fr_2fr]">
+          <div className="grid gap-4 border-t border-border-strong pt-10 md:grid-cols-[1fr_2fr]">
             <h2 id="ru-title" className="text-[19px] font-medium">
               Responsible use
             </h2>
-            <p className="max-w-2xl text-[15px] leading-relaxed text-white/60">{RU_STANDARD}</p>
+            <p className="max-w-2xl text-[15px] leading-relaxed text-ink">{RU_STANDARD}</p>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/10 py-10">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-4 text-[14px] text-white/45 md:flex-row md:items-center md:justify-between md:px-6">
+      <footer className="border-t border-border-strong py-10">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-4 text-[14px] text-ink md:flex-row md:items-center md:justify-between md:px-6">
           <div className="flex items-center gap-3">
             <Wordmark collapsed />
             <p>{PRODUCT_NAME} · Minor Project</p>
           </div>
           <ul className="flex flex-wrap gap-5">
-            <li><a href="#how-it-works" className="hover:text-white">How it works</a></li>
-            <li><a href="#capabilities" className="hover:text-white">Capabilities</a></li>
-            <li><a href="#responsible-use" className="hover:text-white">Responsible use</a></li>
-            <li><Link href={DEMO_HREF} className="hover:text-white">Explore Demo</Link></li>
+            <li><a href="#how-it-works" className="hover:text-ink">How it works</a></li>
+            <li><a href="#capabilities" className="hover:text-ink">Capabilities</a></li>
+            <li><a href="#responsible-use" className="hover:text-ink">Responsible use</a></li>
+            <li><Link href={DEMO_HREF} className="hover:text-ink">Explore Demo</Link></li>
           </ul>
         </div>
       </footer>

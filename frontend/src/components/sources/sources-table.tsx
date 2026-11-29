@@ -102,7 +102,7 @@ export function SourcesTable({ items }: { items: SourceListItem[] }) {
               {rows.map((item) => {
                 const a = item.authority;
                 return (
-                  <tr key={a.id} className="border-b border-border last:border-0 hover:bg-canvas/60">
+                  <tr key={a.id} className="border-b border-border last:border-0 hover:bg-raised">
                     <td className="px-4 py-3">
                       <Link href={`/sources/${a.id}`} className="font-serif text-[15px] font-semibold text-ink hover:text-primary hover:underline">
                         {a.title}

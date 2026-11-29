@@ -70,16 +70,16 @@ export function ReportTabs() {
     { label: "Evidence Graph", href: `${base}/graph`, active: segment === "graph" },
   ];
   return (
-    <nav aria-label="Report views" className="relative scrollbar-none -mx-4 mb-6 overflow-x-auto border-b border-border px-4 md:mx-0 md:px-0">
-      <ul className="flex gap-6">
+    <nav aria-label="Report views" className="glass-plain relative scrollbar-none mb-8 overflow-x-auto rounded-card p-1">
+      <ul className="flex gap-1">
         {tabs.map((t) => (
           <li key={t.href}>
             <Link
               href={t.href}
               aria-current={t.active ? "page" : undefined}
               className={cn(
-                "-mb-px inline-block border-b-2 pb-3 text-sm font-medium whitespace-nowrap",
-                t.active ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink",
+                "lamp-tab inline-flex h-10 items-center rounded-[3px] px-4 text-sm font-semibold whitespace-nowrap",
+                t.active ? "" : "text-ink hover:bg-silver",
               )}
             >
               {t.label}

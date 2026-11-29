@@ -28,8 +28,8 @@ export function RecentClaims({
   const shown = expanded ? items : items.slice(0, PREVIEW);
 
   return (
-    <Card>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 pt-3">
+    <Card className="overflow-x-auto">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border px-4 pt-3">
         <div role="tablist" aria-label="Claims" className="flex gap-4">
           {(["review", "all"] as const).map((t) => (
             <Link
@@ -76,7 +76,7 @@ export function RecentClaims({
               </thead>
               <tbody>
                 {shown.map(({ claim, report, document, authorityLabel }) => (
-                  <tr key={claim.id} className="border-b border-border last:border-0 hover:bg-canvas/60">
+                  <tr key={claim.id} className="border-b border-border last:border-0 hover:bg-raised">
                     <td className="max-w-md px-4 py-3">
                       <p className="line-clamp-2 text-ink">{claim.text}</p>
                     </td>

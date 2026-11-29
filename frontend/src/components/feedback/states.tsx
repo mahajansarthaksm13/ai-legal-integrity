@@ -71,16 +71,16 @@ export function Notice({
 }) {
   const tones = {
     neutral: "border-border bg-canvas text-ink",
-    accent: "border-accent/25 bg-accent-soft text-ink",
-    warning: "border-partial/30 bg-partial-bg text-ink",
-    danger: "border-unsupported/30 bg-unsupported-bg text-ink",
+    accent: "border-accent bg-accent-soft text-ink",
+    warning: "border-partial bg-partial-bg text-ink",
+    danger: "border-unsupported bg-unsupported-bg text-ink",
   };
   return (
     <div className={cn("flex gap-3 rounded-card border px-4 py-3 text-sm", tones[tone], className)}>
       {icon && <span className="mt-0.5 shrink-0" aria-hidden>{icon}</span>}
       <div className="min-w-0">
         {title && <p className="font-semibold">{title}</p>}
-        <div className={cn("text-ink/80", title && "mt-0.5")}>{children}</div>
+        <div className={cn("text-ink", title && "mt-0.5")}>{children}</div>
       </div>
     </div>
   );
