@@ -26,10 +26,10 @@ export function Modal({
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+        <RadixDialog.Overlay className="glass-scrim fixed inset-0 z-50 motion-safe:animate-[fade-in_180ms_ease-out]" />
         <RadixDialog.Content
           className={cn(
-            "fixed top-1/2 left-1/2 z-50 flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col rounded-sheet bg-surface shadow-2xl",
+            "fixed top-1/2 left-1/2 z-50 flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col rounded-sheet glass-deep motion-safe:animate-glass-in",
             className,
           )}
         >
@@ -42,7 +42,7 @@ export function Modal({
                 <RadixDialog.Description className="sr-only">{title}</RadixDialog.Description>
               )}
             </div>
-            <RadixDialog.Close aria-label="Close" className="rounded-md p-1 text-muted hover:bg-ink/5 hover:text-ink">
+            <RadixDialog.Close aria-label="Close" className="rounded-md p-1 text-muted hover:bg-raised hover:text-ink">
               <X className="size-4" aria-hidden />
             </RadixDialog.Close>
           </div>
@@ -76,7 +76,7 @@ export function Sheet({
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
+        <RadixDialog.Overlay className="glass-scrim fixed inset-0 z-40" />
         <RadixDialog.Content
           aria-describedby={undefined}
           tabIndex={-1}
@@ -86,9 +86,9 @@ export function Sheet({
             (e.currentTarget as HTMLElement | null)?.focus();
           }}
           className={cn(
-            "fixed z-40 flex flex-col bg-surface shadow-2xl outline-none",
+            "glass-deep fixed z-40 flex flex-col outline-none",
             "inset-x-0 bottom-0 max-h-[92dvh] rounded-t-sheet",
-            "md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-full md:rounded-none md:border-l md:border-border",
+            "md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-full md:rounded-none md:rounded-l-sheet md:border-y-0 md:border-r-0",
             "motion-safe:animate-[sheet-up_220ms_ease-out] md:motion-safe:animate-[sheet-left_220ms_ease-out]",
             widthClass,
           )}

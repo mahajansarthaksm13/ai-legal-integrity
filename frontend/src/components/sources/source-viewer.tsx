@@ -55,7 +55,7 @@ function renderText(text: string, evidence: string | undefined, query: string, m
     const ev = ranges.find((r) => r.kind === "evidence" && r.start <= a && r.end >= b);
     if (match) {
       parts.push(
-        <mark key={i} data-match={match.n} className={cn("rounded-sm px-0.5", match.n === activeMatch ? "bg-primary text-white" : "bg-primary-soft text-ink")}>
+        <mark key={i} data-match={match.n} className={cn("rounded-sm px-0.5", match.n === activeMatch ? "bg-ocean-deep text-pearl" : "bg-primary-soft text-ink")}>
           {slice}
         </mark>,
       );
@@ -221,7 +221,7 @@ export function SourceViewer({
                       aria-current={p.id === paragraphId ? "location" : undefined}
                       className={cn(
                         "flex items-center gap-2 rounded-md px-2.5 py-1.5 font-mono text-[13px] whitespace-nowrap",
-                        p.id === paragraphId ? "bg-primary-soft text-primary" : "text-ink hover:bg-canvas",
+                        p.id === paragraphId ? "bg-primary-soft text-primary" : "text-ink hover:bg-raised",
                       )}
                     >
                       {p.label}
@@ -257,10 +257,10 @@ export function SourceViewer({
                 ) : (
                   <>
                     {totalMatches} {totalMatches === 1 ? "match" : "matches"}
-                    <button type="button" aria-label="Previous match" onClick={() => setActiveMatch((m) => (m - 1 + totalMatches) % totalMatches)} className="rounded p-1 hover:bg-canvas">
+                    <button type="button" aria-label="Previous match" onClick={() => setActiveMatch((m) => (m - 1 + totalMatches) % totalMatches)} className="rounded p-1 hover:bg-raised">
                       <ChevronUp className="size-4" aria-hidden />
                     </button>
-                    <button type="button" aria-label="Next match" onClick={() => setActiveMatch((m) => (m + 1) % totalMatches)} className="rounded p-1 hover:bg-canvas">
+                    <button type="button" aria-label="Next match" onClick={() => setActiveMatch((m) => (m + 1) % totalMatches)} className="rounded p-1 hover:bg-raised">
                       <ChevronDown className="size-4" aria-hidden />
                     </button>
                   </>
@@ -273,7 +273,7 @@ export function SourceViewer({
               <span className="size-3 rounded-sm bg-highlight" aria-hidden /> Evidence for the selected claim
             </li>
             <li className="flex items-center gap-1.5">
-              <span className="size-3 rounded-sm border-l-[3px] border-primary bg-primary-soft/40" aria-hidden /> Cited elsewhere in this report
+              <span className="size-3 rounded-sm border-l-[3px] border-primary bg-primary-soft" aria-hidden /> Cited elsewhere in this report
             </li>
             <li className="flex items-center gap-1.5">
               <span className="size-3 rounded-sm bg-primary-soft" aria-hidden /> Search match

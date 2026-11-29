@@ -18,10 +18,10 @@ import { useReport } from "./report-context";
 
 /** Underline style per status, so highlights differ by shape as well as colour. */
 const UNDERLINE: Record<VerificationStatus, string> = {
-  supported: "decoration-supported decoration-solid bg-supported-bg/60",
-  partially_supported: "decoration-partial decoration-dashed bg-partial-bg/70",
-  unsupported: "decoration-unsupported decoration-wavy bg-unsupported-bg/70",
-  unable_to_verify: "decoration-unverified decoration-dotted bg-unverified-bg/80",
+  supported: "decoration-supported decoration-solid bg-supported-bg",
+  partially_supported: "decoration-partial decoration-dashed bg-partial-bg",
+  unsupported: "decoration-unsupported decoration-wavy bg-unsupported-bg",
+  unable_to_verify: "decoration-unverified decoration-dotted bg-unverified-bg",
 };
 
 function Legend() {
@@ -107,7 +107,7 @@ export function DocumentView() {
             onClick={() => goTo(page - 1)}
             disabled={page <= 1}
             aria-label="Previous page"
-            className="inline-flex size-8 items-center justify-center rounded-md text-ink hover:bg-canvas disabled:opacity-30"
+            className="inline-flex size-8 items-center justify-center rounded-md text-ink hover:bg-raised"
           >
             <ChevronLeft className="size-4" aria-hidden />
           </button>
@@ -119,7 +119,7 @@ export function DocumentView() {
             onClick={() => goTo(page + 1)}
             disabled={page >= pageCount}
             aria-label="Next page"
-            className="inline-flex size-8 items-center justify-center rounded-md text-ink hover:bg-canvas disabled:opacity-30"
+            className="inline-flex size-8 items-center justify-center rounded-md text-ink hover:bg-raised"
           >
             <ChevronRight className="size-4" aria-hidden />
           </button>
@@ -131,7 +131,7 @@ export function DocumentView() {
                 {text.slice(3)}
               </h3>
             ) : (
-              <p key={i} className="font-serif text-[16px] leading-[1.9] text-ink/90">
+              <p key={i} className="font-serif text-[16px] leading-[1.9] text-ink">
                 {renderParagraph(text, i)}
               </p>
             );
@@ -159,12 +159,12 @@ function ClaimHighlight({ claim, dimmed, focused, onOpen }: { claim: Claim; dimm
         className={cn(
           "scroll-mt-28 rounded-sm px-0.5 text-left underline decoration-2 underline-offset-[5px] transition-opacity hover:brightness-95",
           UNDERLINE[claim.status],
-          dimmed && "bg-transparent no-underline opacity-60",
+          dimmed && "bg-transparent no-underline",
           focused && "ring-2 ring-primary ring-offset-2",
         )}
       >
         {claim.text}
-        <sup className="ml-0.5 inline-flex items-center gap-0.5 font-sans text-[11px] font-semibold text-ink/70 no-underline">
+        <sup className="ml-0.5 inline-flex items-center gap-0.5 font-sans text-[11px] font-semibold text-ink no-underline">
           [{claim.index}]
           <StatusIcon status={claim.status} className="size-3" />
         </sup>

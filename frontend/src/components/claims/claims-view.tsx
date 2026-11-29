@@ -31,7 +31,7 @@ export function FlagList({ flags }: { flags: ClaimFlag[] }) {
       {flags.map((f) => (
         <li key={f}>
           <Tooltip content={FLAG_META[f].tooltip}>
-            <span tabIndex={0} className="inline-flex rounded border border-border bg-canvas px-1.5 py-0.5 text-[11.5px] whitespace-nowrap text-ink/80">
+            <span tabIndex={0} className="inline-flex rounded border border-border bg-canvas px-1.5 py-0.5 text-[11.5px] whitespace-nowrap text-ink">
               {FLAG_META[f].label}
             </span>
           </Tooltip>
@@ -165,7 +165,7 @@ export function ClaimsView() {
               </thead>
               <tbody>
                 {rows.map((claim) => (
-                  <tr key={claim.id} onClick={() => open(claim)} className="cursor-pointer border-b border-border align-top last:border-0 hover:bg-canvas/70">
+                  <tr key={claim.id} onClick={() => open(claim)} className="cursor-pointer border-b border-border align-top last:border-0 hover:bg-raised">
                     <td className="px-4 py-3 font-mono text-[13px] text-muted tabular-nums">{claim.index}</td>
                     <td className="px-3 py-3">
                       <button
@@ -185,7 +185,7 @@ export function ClaimsView() {
                       </div>
                     </td>
                     <td className="px-3 py-3">
-                      <span className="line-clamp-3 font-mono text-[12px] leading-relaxed text-ink/80">{claimAuthorityLabel(bundle, claim)}</span>
+                      <span className="line-clamp-3 font-mono text-[12px] leading-relaxed text-ink">{claimAuthorityLabel(bundle, claim)}</span>
                     </td>
                     <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
                       <StatusBadge status={claim.status} size="sm" />
@@ -203,13 +203,13 @@ export function ClaimsView() {
           <ul className="space-y-3 md:hidden">
             {rows.map((claim) => (
               <li key={claim.id}>
-                <button type="button" onClick={() => open(claim)} className="w-full rounded-card border border-border bg-surface p-4 text-left" aria-label={`View details for claim ${claim.index}`}>
+                <button type="button" onClick={() => open(claim)} className="w-full glass-plain rounded-card p-4 text-left" aria-label={`View details for claim ${claim.index}`}>
                   <span className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-muted">Claim {claim.index}</span>
                     <StatusBadge status={claim.status} size="sm" withTooltip={false} />
                   </span>
                   <span className="mt-2 line-clamp-3 block text-sm text-ink">{claim.text}</span>
-                  <span className="mt-2 block font-mono text-[11.5px] text-ink/70">{claimAuthorityLabel(bundle, claim)}</span>
+                  <span className="mt-2 block font-mono text-[11.5px] text-ink">{claimAuthorityLabel(bundle, claim)}</span>
                   <span className="mt-1 block text-xs text-muted">
                     {claimEvidenceSummary(bundle, claim)}
                     {claim.flags.length > 0 && <> · {claim.flags.map((f) => FLAG_META[f].label).join(", ")}</>}

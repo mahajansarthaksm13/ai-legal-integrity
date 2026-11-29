@@ -31,11 +31,11 @@ export const GraphNode = memo(function GraphNode({ data }: NodeProps<FlowNode>) 
     <div
       title={data.tooltip}
       className={cn(
-        "relative rounded-lg border px-3 py-2 shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-opacity",
+        "relative rounded-lg border px-3 py-2 transition-opacity",
         data.compact ? "w-[176px]" : "w-[200px]",
         NODE_STYLE[data.kind],
-        data.dimmed && "opacity-30",
-        data.selected && "ring-2 ring-primary ring-offset-1",
+        data.dimmed && "border-dashed bg-surface",
+        data.selected && "ring-2 ring-primary ring-offset-2 ring-offset-canvas",
       )}
     >
       <Handle type="target" position={Position.Left} id="l" className={hidden} />
@@ -50,7 +50,7 @@ export const GraphNode = memo(function GraphNode({ data }: NodeProps<FlowNode>) 
       </p>
       <p className={cn("mt-0.5 text-[13px] leading-snug font-semibold text-ink", data.kind === "case" && "font-serif text-[14px]")}>{data.label}</p>
       {data.sublabel && (
-        <p className={cn("mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-muted", data.kind === "evidence" && "font-serif text-[12px] text-ink/75")}>
+        <p className={cn("mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-muted", data.kind === "evidence" && "font-serif text-[12px] text-ink")}>
           {data.sublabel}
         </p>
       )}
@@ -74,13 +74,13 @@ export const RelationEdge = memo(function RelationEdge(props: EdgeProps<FlowEdge
         path={path}
         markerEnd={markerEnd}
         interactionWidth={14}
-        style={{ stroke: style.color, strokeWidth: style.width, strokeDasharray: style.dash, opacity: data?.dimmed ? 0.15 : 1, transition: "opacity 150ms" }}
+        style={{ stroke: style.color, strokeDasharray: data?.dimmed ? "1 5" : style.dash, strokeWidth: data?.dimmed ? 1 : style.width }}
       />
       {data?.showLabel && !data.dimmed && (
         <EdgeLabelRenderer>
           <div
-            className="nodrag nopan pointer-events-auto absolute rounded border border-border bg-surface px-1.5 py-px text-[10.5px] font-medium whitespace-nowrap text-ink/80"
-            style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`, color: style.color === "#98a2b3" ? undefined : style.color }}
+            className="nodrag nopan pointer-events-auto absolute rounded border border-border bg-surface-solid px-1.5 py-px text-[10.5px] font-medium whitespace-nowrap text-ink"
+            style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`, color: style.color === "var(--color-subtle)" ? undefined : style.color }}
             title={model.tooltip}
           >
             {model.label}

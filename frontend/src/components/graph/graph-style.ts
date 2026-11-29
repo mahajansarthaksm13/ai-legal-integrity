@@ -1,6 +1,6 @@
 import type { GraphNodeKind, GraphRelation } from "@/lib/domain/graph";
 
-const GRAY = "#98a2b3";
+const GRAY = "var(--color-subtle)";
 
 export interface EdgeStyle {
   color: string;
@@ -37,13 +37,13 @@ export function edgeStyle(relation: GraphRelation): EdgeStyle {
 }
 
 export const NODE_STYLE: Record<GraphNodeKind, string> = {
-  claim: "border-ink/70 bg-surface",
-  provision: "border-primary/50 bg-primary-soft",
-  case: "border-navy-700/40 bg-surface",
+  claim: "border-2 border-border-strong bg-surface",
+  provision: "border-border-strong bg-raised",
+  case: "border-border-strong bg-surface-solid",
   paragraph: "border-border-strong bg-canvas",
-  evidence: "border-border-strong bg-highlight-row",
-  unresolved: "border-dashed border-unverified/60 bg-unverified-bg",
-  unavailable: "border-dashed border-unverified/60 bg-unverified-bg",
+  evidence: "border-border-strong bg-raised",
+  unresolved: "border-dashed border-unverified bg-canvas",
+  unavailable: "border-dashed border-unverified bg-canvas",
 };
 
 export const LEGEND: { relation: GraphRelation; label: string }[] = [

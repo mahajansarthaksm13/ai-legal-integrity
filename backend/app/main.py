@@ -18,6 +18,8 @@ from legal_data.db import connection, init_db
 from legal_data.search import SearchFilters, search
 from legal_data.verify import check_text
 
+from .workspace import router as workspace_router
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
@@ -31,6 +33,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+app.include_router(workspace_router)
 
 
 # ---- models -------------------------------------------------------------

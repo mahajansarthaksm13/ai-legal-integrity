@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Card } from "@/components/ui/primitives";
 import { InfoTip } from "@/components/ui/tooltip";
 import { TT_ASSESSED, TT_COVERAGE, TT_FULL_COVERAGE } from "@/lib/domain/copy";
@@ -13,20 +13,30 @@ export function MetricCard({
   value,
   description,
   tooltip,
+  block = "pearl",
 }: {
   label: string;
   value: ReactNode;
   description: ReactNode;
   tooltip?: string;
+  /** Colour block for editorial colour-blocking. */
+  block?: "pearl" | "ocean" | "navy" | "silver";
 }) {
+  const dark = block === "ocean" || block === "navy";
   return (
-    <Card className="px-5 py-4">
+    <Card
+      className={cn(
+        "flex flex-col rounded-sheet px-6 pt-5 pb-6 md:px-7 md:pt-6 md:pb-7",
+        block !== "pearl" && `block-${block}`,
+        dark && "[&_button]:border-pearl [&_button]:text-pearl",
+      )}
+    >
       <div className="flex items-center gap-1.5">
         <p className="eyebrow">{label}</p>
         {tooltip && <InfoTip content={tooltip} label={`About ${label}`} />}
       </div>
-      <p className="mt-2 text-[28px] leading-none font-semibold tracking-tight text-ink tabular-nums">{value}</p>
-      <p className="mt-2 text-[13px] text-muted">{description}</p>
+      <p className="numeral mt-6 text-[56px] md:mt-10 md:text-[76px]">{value}</p>
+      <p className={cn("mt-4 border-t-2 pt-3 text-[13px] leading-snug font-medium", dark ? "border-pearl" : "border-navy text-muted")}>{description}</p>
     </Card>
   );
 }
@@ -34,10 +44,11 @@ export function MetricCard({
 /** Total · Assessed · Coverage. All values derive from one ClaimSummary. */
 export function SummaryMetrics({ summary, totalDescription }: { summary: ClaimSummary; totalDescription: string }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      <MetricCard label="Total Claims" value={summary.total} description={totalDescription} tooltip="Propositions of law identified in the documents." />
-      <MetricCard label="Assessed" value={summary.assessed} description="Claims that could be assessed" tooltip={TT_ASSESSED} />
+    <div className="grid gap-5 md:grid-cols-3">
+      <MetricCard block="ocean" label="Total Claims" value={summary.total} description={totalDescription} tooltip="Propositions of law identified in the documents." />
+      <MetricCard block="silver" label="Assessed" value={summary.assessed} description="Claims that could be assessed" tooltip={TT_ASSESSED} />
       <MetricCard
+        block="navy"
         label="Verification Coverage"
         value={`${summary.coverage}%`}
         description={`${summary.assessed} of ${summary.total} claims assessed against available sources`}
@@ -69,20 +80,21 @@ export function StatusBreakdownBar({
       <div
         role="img"
         aria-label={breakdownAriaLabel(counts, total)}
-        className={cn("flex w-full gap-0.5 overflow-hidden rounded-full bg-canvas", thin ? "h-1.5" : "h-2.5")}
+        className={cn("flex w-full overflow-hidden rounded-[3px] border-2 border-navy bg-pearl [&>*+*]:border-l-2 [&>*+*]:border-navy", thin ? "h-3" : "h-8")}
       >
         {STATUS_ORDER.filter((s) => counts[s] > 0).map((s) => (
           <span
             key={s}
-            className={cn(STATUS_META[s].fill, "h-full origin-left motion-safe:animate-[grow_600ms_ease-out]")}
+            className={cn(STATUS_META[s].fill, "h-full min-w-1 origin-left motion-safe:animate-[grow_500ms_steps(8)]")}
             style={{ width: `${(counts[s] / total) * 100}%` }}
           />
         ))}
       </div>
       {showLegend && (
-        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]" aria-hidden>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px]" aria-hidden>
           {STATUS_ORDER.map((s) => (
-            <li key={s} className="flex items-center gap-1.5 text-muted">
+            <li key={s} className="flex items-center gap-2 text-muted">
+              <span className={cn("h-3.5 w-6 rounded-[2px] border-2 border-navy", STATUS_META[s].fill)} />
               <StatusIcon status={s} className="size-3.5" />
               <span className="text-ink">{STATUS_META[s].label}</span>
               <span className="font-semibold text-ink tabular-nums">{counts[s]}</span>
@@ -109,7 +121,7 @@ export function StatusTiles({
   variant?: "report" | "dashboard";
 }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {STATUS_ORDER.map((s) => {
         const meta = STATUS_META[s];
         const isActive = active === s;
@@ -120,24 +132,30 @@ export function StatusTiles({
               scroll={false}
               aria-current={isActive ? "true" : undefined}
               className={cn(
-                "group flex h-full flex-col rounded-card border bg-surface px-4 py-3.5 transition-colors hover:border-border-strong",
-                isActive ? cn(meta.border, "ring-2 ring-offset-0", meta.bg) : "border-border",
+                "glass glass-interactive group flex h-full flex-col rounded-card px-5 pt-5 pb-5",
+                isActive && "bg-silver",
               )}
-              style={isActive ? ({ "--tw-ring-color": `color-mix(in srgb, ${meta.color} 35%, transparent)` } as CSSProperties) : undefined}
             >
-              <span className="flex items-center gap-1.5">
-                <StatusIcon status={s} />
-                <span className={cn("text-[13px] font-medium", meta.text)}>{meta.label}</span>
-                {isActive && <span className="ml-auto text-[11px] font-medium text-muted">Filtered</span>}
+              <span className="flex items-center gap-2.5">
+                <span className="flex size-8 items-center justify-center rounded-[3px] border-2 border-navy bg-silver">
+                  <StatusIcon status={s} />
+                </span>
+                <span className="font-display text-[15px] font-bold tracking-[-0.01em] text-ink">{meta.label}</span>
+                {isActive && <span className="ml-auto rounded-[3px] border-2 border-navy bg-navy px-1.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-pearl uppercase">Filtered</span>}
               </span>
-              <span className="mt-2 flex items-baseline gap-2">
-                <span className="text-2xl font-semibold text-ink tabular-nums">{summary.counts[s]}</span>
+              <span className="mt-5 flex items-baseline gap-2">
+                <span className="numeral text-[52px] text-ink">{summary.counts[s]}</span>
                 <span className="text-[13px] text-muted tabular-nums">
                   {summary.percentages[s]}%{variant === "report" ? " of claims" : ""}
                 </span>
               </span>
-              {variant === "dashboard" && <span className="mt-1 text-[13px] text-muted">{meta.short}</span>}
-              {ctaLabel && <span className="mt-2 text-[13px] font-medium text-primary group-hover:underline">{ctaLabel}</span>}
+              {variant === "dashboard" && <span className="mt-2 text-[13px] leading-snug text-muted">{meta.short}</span>}
+              {ctaLabel && (
+                <span className="mt-auto inline-flex items-center gap-1 pt-5 font-mono text-[11px] font-semibold tracking-[0.08em] text-ink uppercase underline decoration-2 underline-offset-4 group-hover:text-primary">
+                  {ctaLabel}
+                  <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                </span>
+              )}
             </Link>
           </li>
         );

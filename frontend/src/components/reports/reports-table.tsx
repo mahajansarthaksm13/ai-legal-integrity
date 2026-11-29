@@ -137,7 +137,7 @@ export function ReportsTable({ items }: { items: ReportListItem[] }) {
                   const { report, document, statusCounts } = item;
                   const s = statusCounts ? summarize(statusCounts) : null;
                   return (
-                    <tr key={report.id} className="border-b border-border last:border-0 hover:bg-canvas/60">
+                    <tr key={report.id} className="border-b border-border last:border-0 hover:bg-raised">
                       <td className="max-w-72 px-4 py-3">
                         <Link
                           href={report.state === "complete" ? `/reports/${report.id}` : `/verify/${report.jobId}`}

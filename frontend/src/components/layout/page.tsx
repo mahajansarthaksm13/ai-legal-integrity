@@ -12,7 +12,7 @@ export interface Crumb {
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-3 min-w-0">
-      <ol className="flex flex-wrap items-center gap-1 text-[13px] text-muted">
+      <ol className="flex flex-wrap items-center gap-1 font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
@@ -37,7 +37,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 
 /** Content width and padding shared by workspace pages. */
 export function PageContainer({ children, className, wide }: { children: ReactNode; className?: string; wide?: boolean }) {
-  return <div className={cn("mx-auto w-full px-4 py-6 md:px-6 md:py-8", wide ? "max-w-[1440px]" : "max-w-6xl", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full px-4 pt-8 pb-16 md:px-8 md:pt-10 lg:px-10", wide ? "max-w-[1440px]" : "max-w-6xl", className)}>{children}</div>;
 }
 
 export function PageHeader({
@@ -56,15 +56,15 @@ export function PageHeader({
   meta?: ReactNode;
 }) {
   return (
-    <header className="mb-6">
+    <header className="mb-12 border-t-[6px] border-navy pt-5">
       {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
+        <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="display text-[28px] text-ink md:text-[36px]">{title}</h1>
+            <h1 className="display text-[40px] break-words text-ink md:text-[64px]">{title}</h1>
             {badges}
           </div>
-          {subtitle && <p className="mt-1.5 max-w-3xl text-[15px] text-muted">{subtitle}</p>}
+          {subtitle && <p className="mt-4 max-w-2xl text-[17px] leading-snug font-medium text-muted">{subtitle}</p>}
           {meta && <div className="mt-2 text-[13px] text-muted">{meta}</div>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -75,10 +75,10 @@ export function PageHeader({
 
 export function DemoBanner({ children = DN_WORKSPACE }: { children?: ReactNode }) {
   return (
-    <div role="note" className="mb-6 flex items-start gap-3 rounded-card border border-accent/25 bg-accent-soft px-4 py-3 text-sm">
+    <div role="note" className="mb-12 flex items-start gap-3 rounded-card border-2 border-navy bg-silver px-5 py-3.5 text-sm shadow-brutal">
       <FlaskConical className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-      <p className="text-ink/85">
-        <span className="font-semibold text-accent">Demo Data: </span>
+      <p className="leading-relaxed text-ink">
+        <span className="font-semibold">Demo Data: </span>
         {children}
       </p>
     </div>
@@ -88,7 +88,7 @@ export function DemoBanner({ children = DN_WORKSPACE }: { children?: ReactNode }
 export function ResponsibleUseNotice({ text = RU_SHORT, className }: { text?: string; className?: string }) {
   return (
     <p className={cn("flex items-start gap-2 text-[13px] text-muted", className)}>
-      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary/60" />
+      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
       {text}
     </p>
   );

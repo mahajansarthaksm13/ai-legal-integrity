@@ -88,7 +88,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       {header}
       {scope.includeDemo && <DemoBanner />}
 
-      <section aria-labelledby="overview-heading" className="mb-8">
+      <section aria-labelledby="overview-heading" className="mb-12">
         <SectionHeader id="overview-heading" title="Verification overview" action={<ScopeSelect options={scopeOptions} value={scopeId} />} />
         <SummaryMetrics
           summary={summary}
@@ -96,9 +96,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         />
       </section>
 
-      <section aria-labelledby="breakdown-heading" className="mb-8">
+      <section aria-labelledby="breakdown-heading" className="mb-12">
         <SectionHeader id="breakdown-heading" title="Status breakdown" />
-        <Card className="mb-3 px-5 py-4">
+        <Card tone="tint" className="mb-4 px-6 py-5">
           <StatusBreakdownBar counts={summary.counts} />
         </Card>
         <StatusTiles
@@ -110,7 +110,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         />
       </section>
 
-      <section aria-labelledby="documents-heading" className="mb-8">
+      <section aria-labelledby="documents-heading" className="mb-12">
         <SectionHeader
           id="documents-heading"
           title="Recent documents"

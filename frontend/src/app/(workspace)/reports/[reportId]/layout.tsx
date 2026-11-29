@@ -73,7 +73,7 @@ export default async function ReportLayout({ children, params }: LayoutProps<"/r
         <section aria-labelledby="report-overview" className="mb-8 space-y-3">
           <SectionHeader id="report-overview" title="Verification overview" />
           <SummaryMetrics summary={summary} totalDescription="Propositions of law identified in this document" />
-          <div className="rounded-card border border-border bg-surface px-5 py-4">
+          <div className="glass rounded-card px-6 py-5">
             <StatusBreakdownBar counts={summary.counts} />
           </div>
           <ReportStatusTiles />

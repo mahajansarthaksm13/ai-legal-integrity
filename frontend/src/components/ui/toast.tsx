@@ -54,20 +54,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.18 }}
-              className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-card border border-white/10 bg-raised px-4 py-3 text-sm text-white shadow-xl"
+              className="pointer-events-auto flex w-full max-w-sm items-start gap-3 glass-deep rounded-card px-4 py-3 text-sm text-ink"
             >
               {t.tone === "error" ? (
-                <CircleAlert className="mt-0.5 size-4 shrink-0 text-[#fda29b]" aria-hidden />
+                <CircleAlert className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden />
               ) : (
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#75e0a7]" aria-hidden />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden />
               )}
               <p className="flex-1 leading-snug">{t.message}</p>
               {t.action && (
-                <Link href={t.action.href} onClick={() => dismiss(t.id)} className="font-medium text-[#a4b0ff] hover:underline">
+                <Link href={t.action.href} onClick={() => dismiss(t.id)} className="font-medium text-ink hover:underline">
                   {t.action.label}
                 </Link>
               )}
-              <button type="button" aria-label="Dismiss notification" onClick={() => dismiss(t.id)} className="text-white/60 hover:text-white">
+              <button type="button" aria-label="Dismiss notification" onClick={() => dismiss(t.id)} className="text-ink hover:text-ink">
                 <X className="size-4" aria-hidden />
               </button>
             </motion.div>

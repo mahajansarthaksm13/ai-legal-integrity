@@ -30,7 +30,7 @@ export default async function PrintReportPage({ params, searchParams }: PageProp
   const citedAuthorities = bundle.authorities.filter((a) => bundle.citations.some((c) => c.authorityId === a.id));
 
   return (
-    <div className="theme-light mx-auto max-w-[800px] bg-white px-4 py-12 sm:px-10 text-[13px] text-ink print:p-0">
+    <div className="theme-light mx-auto max-w-[800px] bg-raised px-4 py-12 sm:px-10 text-[13px] text-ink print:p-0">
       <AutoPrint />
       <section className="break-after-page">
         {document.isDemo && <p className="mb-6 inline-block rounded border border-accent px-2 py-0.5 text-xs font-semibold tracking-wider text-accent uppercase">Demo Data</p>}

@@ -126,6 +126,7 @@ export function NewVerificationForm({ preferences, demoMode }: { preferences: Pr
         inputKind: tab,
         checkLegalStatus,
         pageCount: tab === "file" && upload.state === "ready" ? upload.result.pageCount : null,
+        ...(tab === "file" && upload.state === "ready" ? { uploadId: upload.result.uploadId } : { text }),
       });
       toast({ message: SUCCESS.started });
       router.push(`/verify/${jobId}`);
@@ -154,7 +155,7 @@ export function NewVerificationForm({ preferences, demoMode }: { preferences: Pr
 
         <Card className="p-5 md:p-6">
           <h2 className="text-[17px] font-semibold text-ink">Add a document</h2>
-          <div role="tablist" aria-label="Input type" className="mt-4 inline-flex rounded-control border border-border-strong bg-canvas p-0.5">
+          <div role="tablist" aria-label="Input type" className="glass-plain mt-4 inline-flex gap-1 rounded-card p-1">
             {(["file", "text"] as const).map((t) => (
               <button
                 key={t}
@@ -164,7 +165,7 @@ export function NewVerificationForm({ preferences, demoMode }: { preferences: Pr
                 aria-selected={tab === t}
                 aria-controls={`panel-${t}`}
                 onClick={() => switchTab(t)}
-                className={cn("h-8 rounded-[5px] px-4 text-[13px] font-medium", tab === t ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink")}
+                className={cn("lamp-tab h-9 rounded-[3px] px-5 text-[13px] font-semibold", tab === t ? "" : "text-muted hover:text-ink")}
               >
                 {t === "file" ? "Upload file" : "Paste text"}
               </button>
@@ -175,7 +176,7 @@ export function NewVerificationForm({ preferences, demoMode }: { preferences: Pr
             <div id="panel-file" role="tabpanel" aria-labelledby="tab-file" className="mt-5">
               <p className="mb-1.5 text-sm font-medium text-ink">Document</p>
               {upload.state === "ready" ? (
-                <div className="flex flex-wrap items-center gap-3 rounded-card border border-supported/30 bg-supported-bg/50 px-4 py-3">
+                <div className="flex flex-wrap items-center gap-3 rounded-card border border-supported bg-supported-bg px-4 py-3">
                   <FileText className="size-5 text-muted" aria-hidden />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-ink">{upload.result.name}</p>
@@ -216,7 +217,7 @@ export function NewVerificationForm({ preferences, demoMode }: { preferences: Pr
                   onDrop={onDrop}
                   className={cn(
                     "flex flex-col items-center rounded-card border-2 border-dashed px-6 py-10 text-center transition-colors",
-                    dragging ? "border-primary bg-primary-soft" : upload.state === "error" ? "border-unsupported/50 bg-unsupported-bg/40" : "border-border-strong bg-canvas/60",
+                    dragging ? "border-primary bg-primary-soft" : upload.state === "error" ? "border-unsupported bg-unsupported-bg" : "border-border-strong bg-canvas",
                   )}
                 >
                   {upload.state === "error" ? (

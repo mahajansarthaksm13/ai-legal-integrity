@@ -32,10 +32,10 @@ export function Tooltip({
           side={side}
           sideOffset={6}
           collisionPadding={12}
-          className="z-[70] max-w-xs rounded-md border border-white/10 bg-raised px-2.5 py-1.5 text-xs leading-relaxed text-white shadow-lg"
+          className="z-[70] max-w-xs glass-deep rounded-control px-2.5 py-1.5 text-xs leading-relaxed text-ink"
         >
           {content}
-          <RadixTooltip.Arrow className="fill-navy-950" />
+          <RadixTooltip.Arrow className="" />
         </RadixTooltip.Content>
       </RadixTooltip.Portal>
     </RadixTooltip.Root>

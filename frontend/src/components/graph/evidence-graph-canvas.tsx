@@ -38,7 +38,7 @@ interface CanvasProps {
 function ControlButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
   return (
     <Tooltip content={label} side="left">
-      <button type="button" aria-label={label} onClick={onClick} className="flex size-8 items-center justify-center text-muted hover:bg-canvas hover:text-ink">
+      <button type="button" aria-label={label} onClick={onClick} className="flex size-8 items-center justify-center text-muted hover:bg-raised hover:text-ink">
         {children}
       </button>
     </Tooltip>
@@ -49,7 +49,7 @@ function CanvasControls({ onReset }: { onReset?: () => void }) {
   const { zoomIn, zoomOut, fitView } = useReactFlow();
   return (
     <Panel position="top-right">
-      <div className="flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border bg-surface shadow-sm">
+      <div className="flex flex-col divide-y divide-border overflow-hidden rounded-control border border-border-strong bg-surface-solid">
         <ControlButton label="Zoom in" onClick={() => zoomIn({ duration: 150 })}>
           <ZoomIn className="size-4" aria-hidden />
         </ControlButton>
@@ -163,7 +163,7 @@ function Canvas({ model, mode, filters, selected = null, onSelect, onReset, labe
           preventScrolling={interactive}
           proOptions={{ hideAttribution: true }}
         >
-          <Background gap={20} size={1} color="#262626" />
+          <Background gap={20} size={1} color="var(--color-silver)" />
           {interactive && <CanvasControls onReset={onReset} />}
         </ReactFlow>
       </div>

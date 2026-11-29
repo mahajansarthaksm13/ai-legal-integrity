@@ -32,7 +32,7 @@ export function DocumentCard({ item }: { item: ReportListItem }) {
   const summary = statusCounts ? summarize(statusCounts) : null;
 
   return (
-    <Card className="flex h-full flex-col p-4">
+    <Card className="glass-interactive flex h-full flex-col p-5">
       <div className="flex items-start justify-between gap-3">
         <Link href={reportHref(item)} className="min-w-0 text-[15px] leading-snug font-semibold text-ink hover:text-primary hover:underline">
           {document.name}

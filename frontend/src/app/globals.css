@@ -1,182 +1,350 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css" layer(base);
 
-/* Design tokens. Dark, Framer-style: black canvas, near-black cards, hairline borders,
-   white primary actions, blue accent. A light set is restored for print below. */
+/* ============================================================================
+   Neo-Brutalist Editorial — locked 4-colour palette.
+   Swiss typography (tight grotesk, strict grid, mono labels), bold colour
+   blocking, heavy Navy outlines and hard offset shadows. No blur, no glow,
+   no soft shadows.
+
+     Pearl White     #FFFBFC  paper / page background
+     Midnight Navy   #1B2232  ink, outlines, hard shadows, dark blocks
+     Ocean Blue      #4A78A6  accent blocks, primary actions
+     Frosted Silver  #DCE1E7  secondary blocks, hover fills
+
+   Every colour is one of these four, an alpha of one, or a color-mix of
+   them. Tailwind defaults are removed (`--color-*: initial`).
+
+   Contrast on Pearl: ink 15.6:1 · muted 7.8:1 · subtle 5.5:1 ·
+   ocean-deep text 5.1:1 · Pearl on ocean-deep 5.1:1 · Navy on Silver 12:1.
+   ========================================================================== */
 @theme {
+  --color-*: initial;
+
+  /* Palette */
+  --color-pearl: #fffbfc;
+  --color-navy: #1b2232;
+  --color-ocean: #4a78a6;
+  --color-silver: #dce1e7;
+  --color-ocean-deep: color-mix(in srgb, #4a78a6 86%, #1b2232); /* Ocean that passes AA with Pearl / on Pearl */
+  --color-ocean-tint: color-mix(in srgb, #4a78a6 18%, #fffbfc);
+
+  /* Semantic: text */
+  --color-ink: var(--color-navy);
+  --color-muted: color-mix(in srgb, #1b2232 78%, #fffbfc);
+  --color-subtle: color-mix(in srgb, #1b2232 68%, #fffbfc);
+
+  /* Semantic: surfaces */
+  --color-canvas: var(--color-pearl);
+  --color-surface: var(--color-pearl);
+  --color-surface-solid: var(--color-pearl);
+  --color-raised: var(--color-silver);
+  --color-border: var(--color-navy);
+  --color-border-strong: var(--color-navy);
+
+  /* Semantic: interaction */
+  --color-primary: var(--color-ocean-deep);
+  --color-primary-hover: var(--color-navy);
+  --color-primary-soft: var(--color-ocean-tint);
+  --color-accent: var(--color-navy);
+  --color-accent-soft: var(--color-silver);
+
+  /* Verification statuses — distinct by icon shape, fill pattern and outline:
+       supported    Ocean · filled check · solid outline, Ocean tint
+       partial      Navy · half circle · diagonal hatch
+       unsupported  Navy · filled octagon ✕ · double outline, Silver block
+       unverified   Subtle · dashed "?" circle · dashed outline */
+  --color-supported: var(--color-ocean-deep);
+  --color-supported-bg: var(--color-ocean-tint);
+  --color-partial: var(--color-navy);
+  --color-partial-bg: var(--color-pearl);
+  --color-unsupported: var(--color-navy);
+  --color-unsupported-bg: var(--color-silver);
+  --color-unverified: var(--color-subtle);
+  --color-unverified-bg: var(--color-pearl);
+
+  --color-highlight: color-mix(in srgb, #4a78a6 32%, #fffbfc);
+  --color-highlight-text: var(--color-navy);
+  --color-highlight-row: var(--color-ocean-tint);
+
+  /* Typography: Swiss grotesk display, neutral grotesk body, mono labels */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
   --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-
-  --color-navy-950: #000000;
-  --color-navy-900: #0a0a0a;
-  --color-navy-800: #171717;
-  --color-navy-700: #262626;
-  --color-ink: #ffffff;
-  --color-muted: #a1a1a1;
-  --color-subtle: #6e6e6e;
-  --color-canvas: #000000;
-  --color-surface: #0f0f0f;
-  --color-raised: #161616;
-  --color-border: #1f1f1f;
-  --color-border-strong: #2e2e2e;
-
-  --color-primary: #2f8fff;
-  --color-primary-hover: #1a7df0;
-  --color-primary-soft: #0b1f38;
-  --color-accent: #9b7bff;
-  --color-accent-soft: #1b1530;
-
-  --color-supported: #4ade80;
-  --color-supported-bg: #0b2416;
-  --color-partial: #fbbf24;
-  --color-partial-bg: #2a1f08;
-  --color-unsupported: #f87171;
-  --color-unsupported-bg: #2c1010;
-  --color-unverified: #a1a1a1;
-  --color-unverified-bg: #1a1a1a;
-
-  --color-highlight: #3a3000;
-  --color-highlight-text: #ffe58a;
-  --color-highlight-row: #110f05;
-
-  --text-display: 3rem;
-  --text-display--line-height: 1.15;
-  --text-label: 0.75rem;
+  --text-display: 3.5rem;
+  --text-display--line-height: 0.95;
+  --text-label: 0.6875rem;
   --text-label--line-height: 1rem;
 
-  --radius-control: 8px;
-  --radius-card: 16px;
-  --radius-sheet: 24px;
+  --spacing: 0.25rem;
 
-  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+  /* Radius: near-square */
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --radius-sheet: 8px;
+
+  /* Hard offset shadows (Navy, no blur) */
+  --shadow-brutal-sm: 2px 2px 0 0 #1b2232;
+  --shadow-brutal: 4px 4px 0 0 #1b2232;
+  --shadow-brutal-lg: 6px 6px 0 0 #1b2232;
+  --shadow-glass-sm: var(--shadow-brutal-sm);
+  --shadow-glass: var(--shadow-brutal);
+  --shadow-glass-lg: var(--shadow-brutal-lg);
+
+  --ease-glass: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-pulse-dot: pulse-dot 1.2s steps(2, jump-none) infinite;
   @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.82); }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.6); }
+  }
+  --animate-glass-in: glass-in 160ms cubic-bezier(0.2, 0, 0, 1) both;
+  @keyframes glass-in {
+    from { transform: translate(6px, 6px); box-shadow: 0 0 0 0 #1b2232; }
+    to { transform: none; }
   }
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --duration-base: 120ms;
 }
 
-@keyframes grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes sheet-up {
-  from { transform: translateY(24px); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-@keyframes sheet-left {
-  from { transform: translateX(32px); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(24px); } to { transform: none; } }
+@keyframes sheet-left { from { transform: translateX(-24px); } to { transform: none; } }
 
 html {
   -webkit-text-size-adjust: 100%;
+  background-color: var(--color-pearl);
 }
 
 body {
-  background: var(--color-canvas);
+  background-color: var(--color-pearl);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  background: var(--color-ocean);
+  color: var(--color-pearl);
 }
 
-/* Visible keyboard focus on every interactive element. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 3px solid var(--color-ocean-deep);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 2px;
+}
+
+:where(button, a, input, select, textarea):is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+select option {
+  background: var(--color-pearl);
+  color: var(--color-navy);
+}
+
+* {
+  scrollbar-color: var(--color-navy) var(--color-silver);
+  scrollbar-width: thin;
 }
 
 @layer components {
-  /* Display headings: tight, heavy-ish, negative tracking. */
+  /* ---- Swiss type --------------------------------------------------- */
   .display {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
   }
-
-  /* Hairline card with a faint inner top light, as on large product panels. */
-  .panel {
-    border-radius: var(--radius-sheet);
-    border: 1px solid rgb(255 255 255 / 0.08);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01) 40%, transparent);
+  .display-wide {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
   }
-
-  /* Blue glow behind the hero product shot. */
-  .glow {
-    background:
-      radial-gradient(32% 38% at 50% 58%, rgb(47 100 255 / 0.75), transparent 70%),
-      radial-gradient(60% 65% at 50% 60%, rgb(40 60 255 / 0.28), transparent 75%);
-    filter: blur(8px);
+  .numeral {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
   }
-  .glow-ring {
-    box-shadow:
-      0 0 0 1px rgb(120 160 255 / 0.55),
-      0 0 24px 2px rgb(60 110 255 / 0.55),
-      inset 0 0 18px rgb(80 130 255 / 0.25);
-  }
-
-  /* Uppercase tracked label: section and chain-step labels. */
   .eyebrow {
+    font-family: var(--font-mono);
     font-size: var(--text-label);
     line-height: var(--text-label--line-height);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    font-weight: 600;
-    color: var(--color-muted);
+    font-weight: 500;
+    color: inherit;
   }
 
-  /* Source text is always serif; system text is always sans. */
+  /* ---- Brutal surfaces (class names kept from the glass system) ------
+     .glass             card: Pearl, 2px Navy outline, 4px hard shadow
+     .glass-plain       quiet card / table: outline, no shadow
+     .glass-frosted     chrome bars: Pearl, Navy rule
+     .glass-deep        floating: modals, menus, tooltips, toasts (6px shadow)
+     .glass-highlight   colour block: Silver, outline, shadow
+     .glass-interactive hover lifts toward the light, press sinks into the shadow
+     .glass-scrim       modal overlay
+     -------------------------------------------------------------------- */
+  .glass {
+    background-color: var(--color-pearl);
+    border: 2px solid var(--color-navy);
+    box-shadow: var(--shadow-brutal);
+  }
+  .glass-plain {
+    background-color: var(--color-pearl);
+    border: 2px solid var(--color-navy);
+  }
+  .glass-frosted {
+    background-color: var(--color-pearl);
+    border-color: var(--color-navy);
+    border-width: 0;
+  }
+  .glass-deep {
+    background-color: var(--color-pearl);
+    border: 2px solid var(--color-navy);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+  .glass-highlight {
+    background-color: var(--color-silver);
+    border: 2px solid var(--color-navy);
+    box-shadow: var(--shadow-brutal);
+  }
+  .glass-interactive {
+    transition:
+      transform var(--duration-base) var(--ease-glass),
+      box-shadow var(--duration-base) var(--ease-glass),
+      background-color var(--duration-base) var(--ease-glass);
+  }
+  .glass-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+  .glass-interactive:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--color-navy);
+  }
+  .glass-scrim {
+    background-color: rgb(27 34 50 / 0.55);
+  }
+
+  /* Colour blocks */
+  .block-ocean { background-color: var(--color-ocean-deep); color: var(--color-pearl); }
+  .block-navy { background-color: var(--color-navy); color: var(--color-pearl); }
+  .block-silver { background-color: var(--color-silver); color: var(--color-navy); }
+
+  /* Hard press feedback for any control. */
+  .brutal-press {
+    transition: transform var(--duration-base) var(--ease-glass), box-shadow var(--duration-base) var(--ease-glass);
+  }
+  .brutal-press:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-brutal); }
+  .brutal-press:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--color-navy); }
+
+  /* Lamp effect retired in this style. */
+  .lamp { display: none; }
+
+  /* Active tab = solid Navy block (was the lamp indicator). */
+  .lamp-tab {
+    position: relative;
+    transition: background-color var(--duration-base), color var(--duration-base);
+  }
+  .lamp-tab[aria-current],
+  .lamp-tab[aria-selected="true"],
+  .lamp-tab[aria-pressed="true"],
+  .lamp-tab[data-active="true"] {
+    background-color: var(--color-navy);
+    color: var(--color-pearl);
+  }
+  .lamp-tab[aria-current] svg,
+  .lamp-tab[data-active="true"] svg {
+    color: var(--color-pearl);
+  }
+  /* Sidebar active item: Pearl block, Navy outline, Ocean hard shadow. */
+  .lamp-side {
+    border: 2px solid transparent;
+  }
+  .lamp-side[aria-current] {
+    background-color: var(--color-pearl);
+    color: var(--color-navy);
+    border-color: var(--color-navy);
+    box-shadow: 3px 3px 0 0 var(--color-ocean);
+    font-weight: 700;
+  }
+  .lamp-side[aria-current] svg { color: var(--color-ocean-deep); }
+
+  /* Status patterns */
+  .status-hatch {
+    background-image: repeating-linear-gradient(135deg, rgb(27 34 50 / 0.14) 0 2px, transparent 2px 6px);
+  }
+  .status-stripes {
+    background-image: repeating-linear-gradient(135deg, var(--color-pearl) 0 2px, transparent 2px 5px);
+  }
+  .status-dots {
+    background-image: radial-gradient(var(--color-pearl) 1px, transparent 1.3px);
+    background-size: 4px 4px;
+  }
+
   .source-text {
     font-family: var(--font-serif);
     font-size: 1rem;
     line-height: 1.75;
-    color: var(--color-ink);
+    color: var(--color-navy);
   }
 
-  .scrollbar-none {
-    scrollbar-width: none;
+  .panel {
+    border-radius: var(--radius-sheet);
+    background-color: var(--color-pearl);
+    border: 2px solid var(--color-navy);
+    box-shadow: var(--shadow-brutal);
   }
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
-  }
+  .glow, .glow-ring { display: none; }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
 }
 
-/* Evidence graph: keep React Flow chrome consistent with the design tokens. */
-.react-flow__edge-textbg {
-  fill: var(--color-surface);
+/* Evidence graph chrome. */
+.react-flow {
+  --xy-background-color: var(--color-pearl);
+  --xy-node-background-color: var(--color-pearl);
+  --xy-node-color: var(--color-navy);
+  --xy-node-border: 2px solid var(--color-navy);
+  --xy-node-boxshadow-hover: none;
+  --xy-node-boxshadow-selected: none;
+  --xy-edge-stroke: var(--color-navy);
+  --xy-edge-stroke-selected: var(--color-ocean-deep);
+  --xy-edge-label-background-color: var(--color-pearl);
+  --xy-edge-label-color: var(--color-navy);
+  --xy-connectionline-stroke: var(--color-ocean-deep);
+  --xy-handle-background-color: var(--color-ocean-deep);
+  --xy-handle-border-color: var(--color-pearl);
+  --xy-minimap-background-color: var(--color-pearl);
+  --xy-minimap-mask-background-color: rgb(220 225 231 / 0.7);
+  --xy-minimap-node-background-color: var(--color-silver);
+  --xy-minimap-node-stroke-color: var(--color-navy);
+  --xy-controls-button-background-color: var(--color-pearl);
+  --xy-controls-button-background-color-hover: var(--color-silver);
+  --xy-controls-button-color: var(--color-navy);
+  --xy-controls-button-color-hover: var(--color-navy);
+  --xy-controls-button-border-color: var(--color-navy);
+  --xy-controls-box-shadow: var(--shadow-brutal-sm);
+  --xy-selection-background-color: rgb(74 120 166 / 0.12);
+  --xy-selection-border: 2px dashed var(--color-navy);
+  --xy-resize-background-color: var(--color-navy);
+  --xy-attribution-background-color: var(--color-pearl);
 }
-.react-flow__controls {
-  box-shadow: none;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.react-flow__controls-button {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  fill: var(--color-ink);
-  border-bottom-color: var(--color-border);
-}
-.react-flow__controls-button:hover {
-  background: var(--color-raised);
-}
-.react-flow__minimap {
-  background: var(--color-surface);
-}
-.react-flow__attribution {
-  display: none;
-}
+.react-flow__edge-textbg { fill: var(--color-pearl); }
+.react-flow__controls { border: 2px solid var(--color-navy); border-radius: 4px; overflow: hidden; }
+.react-flow__attribution { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -185,67 +353,18 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .glass-interactive:hover, .glass-interactive:active,
+  .brutal-press:hover, .brutal-press:active { transform: none; }
 }
 
-/* Light document surface: the print view on screen and on paper. */
+/* Print view: same paper palette; drop hard shadows on paper. */
 .theme-light {
-  color-scheme: light;
-  --color-ink: #101828;
-  --color-muted: #5b6474;
-  --color-subtle: #8a93a3;
-  --color-canvas: #ffffff;
-  --color-surface: #ffffff;
-  --color-raised: #f7f8fa;
-  --color-border: #e4e7ec;
-  --color-border-strong: #cfd4dc;
-  --color-primary: #3f51d7;
-  --color-primary-soft: #eef0fd;
-  --color-accent: #7a5af8;
-  --color-accent-soft: #f3f0ff;
-  --color-supported: #067647;
-  --color-supported-bg: #ecfdf3;
-  --color-partial: #b54708;
-  --color-partial-bg: #fffaeb;
-  --color-unsupported: #b42318;
-  --color-unsupported-bg: #fef3f2;
-  --color-unverified: #475467;
-  --color-unverified-bg: #f2f4f7;
-  --color-highlight: #fff4c2;
-  --color-highlight-text: #101828;
-  --color-highlight-row: #fffdf2;
+  background-color: var(--color-pearl);
+  color: var(--color-navy);
 }
 
 @media print {
-  :root {
-    color-scheme: light;
-    --color-ink: #101828;
-    --color-muted: #5b6474;
-    --color-subtle: #8a93a3;
-    --color-canvas: #ffffff;
-    --color-surface: #ffffff;
-    --color-raised: #f7f8fa;
-    --color-border: #e4e7ec;
-    --color-border-strong: #cfd4dc;
-    --color-primary: #3f51d7;
-    --color-primary-soft: #eef0fd;
-    --color-accent: #7a5af8;
-    --color-accent-soft: #f3f0ff;
-    --color-supported: #067647;
-    --color-supported-bg: #ecfdf3;
-    --color-partial: #b54708;
-    --color-partial-bg: #fffaeb;
-    --color-unsupported: #b42318;
-    --color-unsupported-bg: #fef3f2;
-    --color-unverified: #475467;
-    --color-unverified-bg: #f2f4f7;
-    --color-highlight: #fff4c2;
-    --color-highlight-text: #101828;
-    --color-highlight-row: #fffdf2;
-  }
-  body {
-    background: #fff;
-  }
-  .no-print {
-    display: none !important;
-  }
+  html, body { background: var(--color-pearl); }
+  .glass, .glass-deep, .glass-highlight, .panel { box-shadow: none; }
+  .no-print { display: none !important; }
 }

@@ -79,6 +79,8 @@ def parse_scr_path(path: str) -> tuple[int, int, int, int] | None:
 
 _VERSUS = re.compile(r"\s+(?:v\.?|vs\.?|versus)\s+", re.I)
 _NAME_WORD = re.compile(r"^(?:[A-Z][\w.&'’\-]*|of|and|the|&|for|in|de|ors\.?|anr\.?)$")
+_BRACKETED = re.compile(r"^\([A-Z][\w.&'’\-]*\)$")
+_LEAD_INS = {"in", "following", "per", "see", "cf.", "applying"}
 
 
 def extract_case_name(text: str) -> str | None:
@@ -93,9 +95,13 @@ def extract_case_name(text: str) -> str | None:
     left_words = text[: m.start()].split()
     left: list[str] = []
     for word in reversed(left_words):
-        if not _NAME_WORD.match(word.strip(",;:")):
+        w = word.strip(",;:")
+        if not (_NAME_WORD.match(w) or _BRACKETED.match(w)):  # "(Retd.)" belongs to the name
             break
-        left.insert(0, word.strip(",;:"))
+        left.insert(0, w)
+    lead = [i for i, w in enumerate(left) if w.lower() in _LEAD_INS]
+    if lead:  # "The Supreme Court in X v. Y", "Following X v. Y": the name starts after the lead-in
+        left = left[lead[-1] + 1 :]
     while left and not left[0][0].isupper():  # a name starts with a capital, not a connector
         left.pop(0)
     right: list[str] = []
