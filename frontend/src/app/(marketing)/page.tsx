@@ -591,7 +591,7 @@ export default async function LandingPage() {
         <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-4 text-[14px] text-white/45 md:flex-row md:items-center md:justify-between md:px-6">
           <div className="flex items-center gap-3">
             <Wordmark collapsed />
-            <p>{PRODUCT_NAME} · Prototype built for HackMatrix 5.0 by Tech Blasters</p>
+            <p>{PRODUCT_NAME} · Minor Project</p>
           </div>
           <ul className="flex flex-wrap gap-5">
             <li><a href="#how-it-works" className="hover:text-white">How it works</a></li>

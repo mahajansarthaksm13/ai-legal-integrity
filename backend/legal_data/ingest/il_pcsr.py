@@ -1,7 +1,7 @@
 """IL-PCSR — Indian Legal corpus for Prior Case and Statute Retrieval (EMNLP 2025).
 
 https://huggingface.co/datasets/Exploration-Lab/IL-PCSR · licence CC-BY-NC-SA-4.0
-(non-commercial: fine for research and hackathon evaluation, not for a paid product).
+(non-commercial: fine for academic research and evaluation, not for a paid product).
 
 The dataset is gated on Hugging Face: accept its terms with your account, then
 set HF_TOKEN. Loads the precedent and statute candidate pools as authorities and
