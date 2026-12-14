@@ -23,6 +23,11 @@ _SCR = re.compile(
 )
 _SCC = re.compile(r"\((?P<year>(?:19|20)\d{2})\)\s*(?P<vol>\d{1,3})\s*S\.?\s*C\.?\s*C\.?\s*(?P<page>\d{1,5})", re.I)
 _AIR = re.compile(r"\bA\.?\s*I\.?\s*R\.?\s*(?P<year>(?:19|20)\d{2})\s*(?P<court>SC|S\.C\.)\s*(?P<page>\d{1,5})", re.I)
+# Any other "(2022) 5 DLR 123" / "[2019] 2 Bom LR 45": a citation in a reporter we have no data for. Recognising it
+# lets the report say "reporter not covered" instead of "no citation". Case-sensitive: the reporter starts with a capital.
+_OTHER = re.compile(
+    r"[\[(](?P<year>(?:19|20)\d{2})[\])]\s*(?P<vol>\d{1,3})\s+(?P<rep>[A-Z][A-Za-z.&]*(?:\s[A-Z][A-Za-z.&]*){0,2})\s+(?P<page>\d{1,5})\b"
+)
 
 
 @dataclass(frozen=True)
@@ -51,7 +56,9 @@ class ParsedCitation:
             return f"[{self.year}] {self.volume} S.C.R. {self.page}"
         if self.reporter == "SCC":
             return f"({self.year}) {self.volume} SCC {self.page}"
-        return f"AIR {self.year} SC {self.page}"
+        if self.reporter == "AIR":
+            return f"AIR {self.year} SC {self.page}"
+        return f"({self.year}) {self.volume} {self.reporter} {self.page}"
 
 
 def parse_citations(text: str) -> list[ParsedCitation]:
@@ -65,6 +72,10 @@ def parse_citations(text: str) -> list[ParsedCitation]:
         found.append(ParsedCitation("SCC", m.group(0), int(m["year"]), int(m["vol"]), int(m["page"]), m.start(), m.end()))
     for m in _AIR.finditer(text):
         found.append(ParsedCitation("AIR", m.group(0), int(m["year"]), None, int(m["page"]), m.start(), m.end()))
+    for m in _OTHER.finditer(text):
+        if not any(c.start < m.end() and m.start() < c.end for c in found):  # SCR/SCC already matched this span
+            rep = m["rep"].replace(".", "").strip()
+            found.append(ParsedCitation(rep, m.group(0), int(m["year"]), int(m["vol"]), int(m["page"]), m.start(), m.end()))
     return sorted(found, key=lambda c: c.start)
 
 
