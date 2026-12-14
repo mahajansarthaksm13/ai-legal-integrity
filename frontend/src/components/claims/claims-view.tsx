@@ -150,8 +150,8 @@ export function ClaimsView() {
                 <col />
                 <col className="w-[22%]" />
                 <col className="w-44" />
-                <col className="w-36 max-lg:hidden" />
-                <col className="w-44 max-lg:hidden" />
+                <col className="w-36 max-xl:hidden" />
+                <col className="w-44 max-xl:hidden" />
               </colgroup>
               <thead>
                 <tr className="border-b border-border bg-canvas text-left text-xs text-muted">
@@ -159,8 +159,8 @@ export function ClaimsView() {
                   <th scope="col" className="px-3 py-2.5 font-medium">Claim / Proposition</th>
                   <th scope="col" className="px-3 py-2.5 font-medium">Authority</th>
                   <th scope="col" className="px-3 py-2.5 font-medium">Status</th>
-                  <th scope="col" className="px-3 py-2.5 font-medium max-lg:hidden">Evidence</th>
-                  <th scope="col" className="px-3 py-2.5 font-medium max-lg:hidden">Flags</th>
+                  <th scope="col" className="px-3 py-2.5 font-medium max-xl:hidden">Evidence</th>
+                  <th scope="col" className="px-3 py-2.5 font-medium max-xl:hidden">Flags</th>
                 </tr>
               </thead>
               <tbody>
@@ -179,7 +179,7 @@ export function ClaimsView() {
                       >
                         {claim.text}
                       </button>
-                      <div className="mt-1.5 text-xs text-muted lg:hidden">
+                      <div className="mt-1.5 text-xs text-muted xl:hidden">
                         {claimEvidenceSummary(bundle, claim)}
                         {claim.flags.length > 0 && <> · {claim.flags.map((f) => FLAG_META[f].label).join(", ")}</>}
                       </div>
@@ -190,8 +190,8 @@ export function ClaimsView() {
                     <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
                       <StatusBadge status={claim.status} size="sm" />
                     </td>
-                    <td className="px-3 py-3 text-[13px] text-muted max-lg:hidden">{claimEvidenceSummary(bundle, claim)}</td>
-                    <td className="px-3 py-3 max-lg:hidden" onClick={(e) => e.stopPropagation()}>
+                    <td className="px-3 py-3 text-[13px] text-muted max-xl:hidden">{claimEvidenceSummary(bundle, claim)}</td>
+                    <td className="px-3 py-3 max-xl:hidden" onClick={(e) => e.stopPropagation()}>
                       <FlagList flags={claim.flags} />
                     </td>
                   </tr>
