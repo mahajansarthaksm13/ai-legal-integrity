@@ -387,6 +387,36 @@ def run(job_id: str) -> None:
             )
 
 
+INTERRUPTED = "Interrupted by a server restart. Please start the verification again."
+
+
+def fail_interrupted() -> int:
+    """Mark jobs left queued/processing by a previous server process as failed; return how many.
+
+    Jobs run in-process (FastAPI BackgroundTasks), so a restart, sleep or redeploy kills them mid-way and
+    nothing else would ever finish them: without this they show "Processing" forever.
+    ponytail: assumes one API process; with several workers/instances, restrict to jobs idle for some minutes.
+    """
+    with connection() as conn:
+        rows = conn.execute(
+            "SELECT id, stages, report_id FROM verifications WHERE state IN ('queued', 'processing')"
+        ).fetchall()
+        for r in rows:
+            stages = r["stages"]
+            i = next((n for n, s in enumerate(stages) if s["state"] == "active"), 0)
+            stages[i].update(state="failed", error=INTERRUPTED)
+            conn.execute(
+                "UPDATE verifications SET state = 'failed', error = %s, stages = %s, completed_at = now() WHERE id = %s",
+                (INTERRUPTED, Jsonb(stages), r["id"]),
+            )
+            conn.execute("UPDATE reports SET state = 'failed' WHERE verification_id = %s", (r["id"],))
+            conn.execute(
+                "INSERT INTO activity (kind, report_id, detail) VALUES ('verification_failed', %s, %s)",
+                (r["report_id"], INTERRUPTED),
+            )
+        return len(rows)
+
+
 def _plural(n: int, word: str) -> str:
     return f"{n} {word}{'' if n == 1 else 's'}"
 
@@ -537,7 +567,14 @@ def verify_claim(claim: dict, cites: list[dict], evidence: list[dict], report_id
                     })
         for r in judged.get("reason", []):
             reason.append({"text": str(r.get("text", "")), "evidenceIds": [ids[n] for n in r.get("evidence", []) if n in ids]})
+        # A verdict must rest on a passage we can show. The model naming a status but no usable passage
+        # (bad index, unknown relationship) is not evidence: never print a tick or a cross on its word alone.
+        if status != "unable_to_verify" and not ids:
+            status = "unable_to_verify"
+            reason.append({"text": "The analysis gave a verdict without citing a usable source passage, so it was not accepted.", "evidenceIds": []})
+        claim["judgedBy"] = "llm"
     else:
+        claim["judgedBy"] = "similarity"
         scored = sorted(zip(_cosines(text, [h["text"] for h in hits]), range(len(hits))), reverse=True)
         best = scored[0][0] if scored else 0.0
         for cos, i in scored[:MAX_EVIDENCE]:

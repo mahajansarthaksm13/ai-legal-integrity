@@ -224,6 +224,8 @@ export function ClaimDetail({ bundle, claim }: { bundle: ReportBundle; claim: Cl
             <p className="mt-2 text-[13px] text-muted">
               Based on {authorityCount} {authorityCount === 1 ? "authority" : "authorities"} · {evidence.length} {evidence.length === 1 ? "passage" : "passages"}
               {asOf && ` · Sources as of ${asOf}`}
+              {claim.judgedBy === "llm" && " · Judged by language model"}
+              {claim.judgedBy === "similarity" && " · Judged by text similarity (language model unavailable)"}
             </p>
             <p className="mt-2 text-[13px] font-medium text-ink">{RU_STATUS}</p>
           </div>
