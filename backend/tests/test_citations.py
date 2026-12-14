@@ -17,6 +17,20 @@ def test_display_round_trips():
     assert c.display == "[2023] 16 S.C.R. 872"
 
 
+def test_unknown_reporter_is_still_a_citation():
+    text = "Asha Rao v. State of Northbridge, (2022) 5 DLR 123, and [2019] 2 Bom L.R. 45, not (2022) 5 SCC 123 twice."
+    cites = parse_citations(text)
+    assert [c.key for c in cites] == ["DLR:2022:5:123", "Bom LR:2019:2:45", "SCC:2022:5:123"]
+    assert cites[0].display == "(2022) 5 DLR 123"
+
+
+def test_unknown_reporter_is_not_checked_rather_than_not_found():
+    from legal_data.verify import check_citation
+
+    (c,) = parse_citations("(2022) 5 DLR 123")
+    assert check_citation(c, None)["resolution"] == "not_checked"  # pipeline maps this to source_not_available
+
+
 def test_scr_path_parsing():
     assert parse_scr_path("2023_16_872_887") == (2023, 16, 872, 887)
     assert parse_scr_path("not_a_path") is None
