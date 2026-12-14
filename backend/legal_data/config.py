@@ -16,6 +16,7 @@ class Settings:
     llm_base_url: str | None
     llm_api_key: str | None
     llm_model: str
+    retention_days: int
 
 
 def _load_dotenv() -> None:
@@ -44,4 +45,5 @@ def get_settings() -> Settings:
         llm_base_url=(os.environ.get("LLM_BASE_URL") or "").rstrip("/") or None,
         llm_api_key=os.environ.get("LLM_API_KEY") or None,
         llm_model=os.environ.get("LLM_MODEL") or "openai/gpt-oss-120b",
+        retention_days=int(os.environ.get("RETENTION_DAYS") or 7),
     )

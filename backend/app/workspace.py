@@ -7,8 +7,11 @@ backend holds no demo content.
 """
 
 import io
+import threading
+import time
+from collections import defaultdict, deque
 
-from fastapi import APIRouter, BackgroundTasks, File, HTTPException, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Request, UploadFile
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
@@ -31,6 +34,56 @@ class StartVerification(BaseModel):
     pageCount: int | None = None
     uploadId: str | None = None
     text: str | None = Field(None, max_length=50_000)
+
+
+# ---- abuse protection and retention -------------------------------------
+
+RATE_LIMIT = 10          # POSTs per client IP, per endpoint, per window
+RATE_WINDOW = 3600.0     # seconds
+_hits: dict[tuple[str, str], deque] = defaultdict(deque)
+_hits_lock = threading.Lock()
+
+
+def client_ip(request: Request) -> str:
+    """First X-Forwarded-For entry (the app sits behind the Hugging Face proxy), else the socket peer."""
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    return forwarded or (request.client.host if request.client else "unknown")
+
+
+def rate_limit(request: Request) -> None:
+    # ponytail: in-memory, per process; resets on restart and is not shared across workers. Use Redis if scaled out.
+    key, now = (client_ip(request), request.url.path), time.monotonic()
+    with _hits_lock:
+        hits = _hits[key]
+        while hits and now - hits[0] >= RATE_WINDOW:
+            hits.popleft()
+        if len(hits) >= RATE_LIMIT:
+            retry = int(RATE_WINDOW - (now - hits[0])) + 1
+            raise HTTPException(
+                429,
+                f"Rate limit reached: up to {RATE_LIMIT} requests an hour from one address. Try again in {retry // 60 + 1} minutes.",
+                headers={"Retry-After": str(retry)},
+            )
+        hits.append(now)
+        for k in [k for k, v in _hits.items() if not v or now - v[-1] >= RATE_WINDOW]:
+            del _hits[k]  # drop idle addresses so the table stays small
+
+
+_EXPIRED = "SELECT id FROM documents WHERE uploaded_at < now() - make_interval(days => %(days)s)"
+
+
+def purge_expired(days: int) -> int:
+    """Delete documents older than ``days`` with their verifications, reports and activity; return documents deleted.
+
+    One transaction, children first to respect the foreign keys; now() is fixed per transaction, so every
+    statement sees the same cutoff.
+    """
+    p = {"days": days}
+    with connection() as conn:
+        conn.execute(f"DELETE FROM activity WHERE report_id IN (SELECT id FROM reports WHERE document_id IN ({_EXPIRED}))", p)
+        conn.execute(f"DELETE FROM reports WHERE document_id IN ({_EXPIRED})", p)
+        conn.execute(f"DELETE FROM verifications WHERE document_id IN ({_EXPIRED})", p)
+        return conn.execute(f"DELETE FROM documents WHERE id IN ({_EXPIRED})", p).rowcount
 
 
 # ---- helpers ------------------------------------------------------------
@@ -120,7 +173,7 @@ def _verification(row: dict) -> dict:
 # ---- documents and jobs -------------------------------------------------
 
 
-@router.post("/documents")
+@router.post("/documents", dependencies=[Depends(rate_limit)])
 async def upload_document(file: UploadFile = File(...)) -> dict:
     data = await file.read()
     if len(data) > MAX_UPLOAD:
@@ -144,7 +197,7 @@ async def upload_document(file: UploadFile = File(...)) -> dict:
     return {"uploadId": doc_id, "name": name, "sizeBytes": len(data), "format": fmt, "pageCount": pages}
 
 
-@router.post("/verifications")
+@router.post("/verifications", dependencies=[Depends(rate_limit)])
 def start_verification(body: StartVerification, tasks: BackgroundTasks) -> dict:
     job_id, report_id = new_id("job"), new_id("rpt")
     with connection() as conn:
