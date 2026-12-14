@@ -1,0 +1,27 @@
+# Render Blueprint: FastAPI backend on the free plan, built from backend/Dockerfile.
+# Create it with Render → New → Blueprint → this repository.
+# Values marked `sync: false` are entered in the Render dashboard (never commit secrets).
+services:
+  - type: web
+    name: ai-legal-integrity-api
+    runtime: docker
+    plan: free
+    region: virginia            # same region as the Neon database (AWS us-east-1)
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL       # Neon pooled connection string
+        sync: false
+      - key: LLM_API_KEY        # Groq API key
+        sync: false
+      - key: CORS_ORIGINS       # the Vercel site URL, e.g. https://ai-legal-integrity.vercel.app
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: RETENTION_DAYS
+        value: "7"
