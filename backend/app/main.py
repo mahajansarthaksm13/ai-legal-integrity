@@ -15,6 +15,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from legal_data import pipeline
 from legal_data.config import get_settings
 from legal_data.db import connection, init_db
 from legal_data.search import SearchFilters, search
@@ -41,6 +42,8 @@ async def _retention_loop(days: int) -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    if n := pipeline.fail_interrupted():
+        log.warning("Marked %d interrupted verification(s) as failed", n)
     task = asyncio.create_task(_retention_loop(get_settings().retention_days))
     yield
     task.cancel()

@@ -224,6 +224,8 @@ export interface Claim {
   contradictions: Contradiction[];
   related: RelatedAuthority[];
   quoteComparison?: QuoteComparison;
+  /** Which judge decided the status: the language model, or the similarity fallback when it was unavailable. Absent on demo data. */
+  judgedBy?: "llm" | "similarity";
 }
 
 export interface ProcessingStage {
