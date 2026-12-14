@@ -18,7 +18,8 @@ DIM = 384
 def _model():
     from fastembed import TextEmbedding
 
-    return TextEmbedding(model_name=get_settings().embed_model)
+    # One thread keeps memory inside small free-tier instances (e.g. Render 512 MB).
+    return TextEmbedding(model_name=get_settings().embed_model, threads=1)
 
 
 def embed_texts(texts: list[str]) -> list[np.ndarray]:
