@@ -16,7 +16,7 @@ export function edgeStyle(relation: GraphRelation): EdgeStyle {
     case "partially_supports":
       return { color: "var(--color-partial)", dash: "7 4", width: 2 };
     case "contradicts":
-      return { color: "var(--color-unsupported)", width: 2.25 };
+      return { color: "var(--color-unsupported)", width: 4 };
     case "supports_overruled":
       return { color: "var(--color-supported)", dash: "2 4", width: 1.75 };
     case "context":

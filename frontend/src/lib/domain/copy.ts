@@ -24,6 +24,9 @@ export const DN_UPLOAD =
   "Files are not analysed in this prototype. Starting a verification runs a simulated pipeline and opens the demo report.";
 export const DN_PROCESSING = "This pipeline is simulated. Results shown will be from the demo report, not your file.";
 
+export const DN_PUBLIC =
+  "This is a public demo site. Anyone can see documents verified here, and uploads are deleted after 7 days. Do not upload confidential or client documents.";
+
 export const TT_COVERAGE =
   "The share of claims that could be assessed against available sources. It measures how much could be checked, not how much is correct.";
 export const TT_ASSESSED = "Claims that received a status other than Unable to Verify. Assessed does not mean correct.";

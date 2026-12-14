@@ -61,7 +61,7 @@ export function PageHeader({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="display text-[40px] break-words text-ink md:text-[64px]">{title}</h1>
+            <h1 className={cn("display break-words text-ink", title.length > 28 ? "text-[30px] md:text-[44px]" : "text-[40px] md:text-[64px]")}>{title}</h1>
             {badges}
           </div>
           {subtitle && <p className="mt-4 max-w-2xl text-[17px] leading-snug font-medium text-muted">{subtitle}</p>}

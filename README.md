@@ -112,13 +112,16 @@ Retrieval on AILA 2019 (statute task, 50 queries):
 
 | Module | Status |
 |---|---|
-| Frontend (all screens, export, responsive, accessible) | Done (runs on labelled demo data) |
+| Frontend (all screens, export, responsive, accessible, neo-brutalist theme) | Done |
 | Data ingestion, chunking, citation index | Done |
 | Citation parsing and checks (INSC, SCR; SCC and AIR recognised as "not checked") | Done |
-| Hybrid search and API (`/search`, `/citations/check`, `/data/sources`) | Done |
-| Embedding coverage | Partial (~3% of paragraphs) |
-| LLM claim extraction and status decision | In progress |
-| Verification and report APIs; frontend connected to the backend | Planned |
+| Hybrid search and data API (`/search`, `/citations/check`, `/data/sources`) | Done |
+| Verification pipeline (8 stages) and workspace API (upload, verify, reports, sources) | Done |
+| Frontend connected to the backend (live mode, labelled demo reports layered on top) | Done |
+| LLM claim extraction and status decision (Groq or any OpenAI-compatible API) | Done in code; enabled when `LLM_BASE_URL` is set |
+| Embedding coverage | Partial (loaded subset only) |
+| Legal-status (later treatment) data | Future scope; the stage reports "not available" |
+| Deployment (Vercel + Hugging Face Space + Neon) | In progress |
 
 ## Project structure
 
