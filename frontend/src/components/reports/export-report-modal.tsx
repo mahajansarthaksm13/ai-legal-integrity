@@ -100,7 +100,7 @@ export function ExportReportModal() {
               key={f.value}
               className={cn(
                 "flex cursor-pointer items-start gap-3 rounded-card border px-3 py-2.5",
-                format === f.value ? "border-primary bg-primary-soft/50" : "border-border hover:border-border-strong",
+                format === f.value ? "border-primary bg-primary-soft" : "border-border hover:border-border-strong",
               )}
             >
               <input type="radio" name="export-format" value={f.value} checked={format === f.value} onChange={() => setFormat(f.value)} className="mt-1 accent-primary" />

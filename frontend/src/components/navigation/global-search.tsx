@@ -52,7 +52,7 @@ export function GlobalSearch({ index }: { index: SearchEntry[] }) {
       <RadixDialog.Trigger asChild>
         <button
           type="button"
-          className="flex h-9 w-full max-w-md items-center gap-2 rounded-control border border-border bg-canvas px-3 text-left text-sm text-subtle hover:border-border-strong"
+          className="flex h-9 w-full max-w-md items-center gap-2 rounded-control border border-border bg-surface px-3 text-left text-sm text-subtle transition-colors hover:border-border-strong"
         >
           <Search className="size-4" aria-hidden />
           <span className="flex-1 truncate">Search reports, claims and authorities</span>
@@ -62,10 +62,10 @@ export function GlobalSearch({ index }: { index: SearchEntry[] }) {
         </button>
       </RadixDialog.Trigger>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+        <RadixDialog.Overlay className="glass-scrim fixed inset-0 z-50" />
         <RadixDialog.Content
           aria-describedby={undefined}
-          className="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-sheet bg-surface shadow-2xl"
+          className="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-sheet glass-deep motion-safe:animate-glass-in"
         >
           <RadixDialog.Title className="sr-only">Global search</RadixDialog.Title>
           <div className="flex items-center gap-2 border-b border-border px-4">
@@ -112,7 +112,7 @@ export function GlobalSearch({ index }: { index: SearchEntry[] }) {
                     aria-selected={i === active}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => go(entry)}
-                    className={cn("flex cursor-pointer items-start gap-3 rounded-md px-3 py-2", i === active && "bg-canvas")}
+                    className={cn("flex cursor-pointer items-start gap-3 rounded-md px-3 py-2", i === active && "bg-raised")}
                   >
                     <Icon className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
                     <span className="min-w-0">

@@ -15,7 +15,7 @@ export function StatusIcon({ status, className }: { status: VerificationStatus; 
       return (
         <svg {...common}>
           <circle cx="8" cy="8" r="7" fill="currentColor" />
-          <path d="M4.8 8.2 7 10.3l4.2-4.6" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M4.8 8.2 7 10.3l4.2-4.6" fill="none" stroke="var(--status-knockout, var(--color-canvas))" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "partially_supported":
@@ -29,7 +29,7 @@ export function StatusIcon({ status, className }: { status: VerificationStatus; 
       return (
         <svg {...common}>
           <path d="M5.1 1.5h5.8l3.6 3.6v5.8l-3.6 3.6H5.1l-3.6-3.6V5.1Z" fill="currentColor" />
-          <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6" stroke="var(--status-knockout, var(--color-canvas))" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       );
     case "unable_to_verify":
@@ -60,7 +60,7 @@ export function StatusBadge({
     <span
       tabIndex={withTooltip ? 0 : undefined}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-[3px] border-2 font-semibold whitespace-nowrap",
         meta.bg,
         meta.text,
         meta.border,
@@ -96,7 +96,7 @@ export function CheckCell({ result, text, tooltip }: { result: CheckResult; text
     <span className="inline-flex items-center gap-0.5 text-[13px]" tabIndex={tooltip ? 0 : undefined}>
       <CheckSymbol result={result} className="w-5" />
       <span className="sr-only">{meta.label}: </span>
-      {text && <span className={cn(result === "pass" ? "text-ink/80" : meta.className)}>{text}</span>}
+      {text && <span className={cn(result === "pass" ? "text-ink" : meta.className)}>{text}</span>}
     </span>
   );
   return tooltip ? <Tooltip content={tooltip}>{content}</Tooltip> : content;

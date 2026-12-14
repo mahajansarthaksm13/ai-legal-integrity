@@ -161,8 +161,8 @@ export function CitationsView() {
               aria-pressed={located === v}
               onClick={() => setLocated(v)}
               className={cn(
-                "h-8 rounded-full border px-3 text-[13px] font-medium",
-                located === v ? "border-white bg-white text-black" : "border-border-strong bg-surface text-ink hover:border-ink/40",
+                "h-8 rounded-[3px] border-2 px-3 text-[13px] font-medium",
+                located === v ? "border-navy bg-ocean-deep text-pearl" : "border-border-strong bg-surface text-ink hover:border-ink",
               )}
             >
               {v === "all" ? "All" : v === "located" ? "Located" : "Not located"}
@@ -183,8 +183,8 @@ export function CitationsView() {
             <caption className="sr-only">Citations in this report and their checks</caption>
             <thead>
               <tr className="border-b border-border bg-canvas text-left text-xs text-muted">
-                <th scope="col" className="sticky left-0 z-10 bg-canvas px-4 py-2.5 font-medium">#</th>
-                <th scope="col" className="sticky left-12 z-10 bg-canvas px-3 py-2.5 font-medium">Citation as written</th>
+                <th scope="col" className="sticky left-0 z-10 bg-surface-solid px-4 py-2.5 font-medium">#</th>
+                <th scope="col" className="sticky left-12 z-10 bg-surface-solid px-3 py-2.5 font-medium">Citation as written</th>
                 <th scope="col" className="px-3 py-2.5 font-medium">Claim</th>
                 {COLUMNS.map((col) => (
                   <th key={col.key} scope="col" className="px-3 py-2.5 font-medium">
@@ -197,9 +197,9 @@ export function CitationsView() {
               {rows.map((c) => {
                 const claim = bundle.claims.find((x) => x.id === c.claimId)!;
                 return (
-                  <tr key={c.id} onClick={() => update({ citation: String(c.index) }, { push: true })} className="group cursor-pointer border-b border-border align-top last:border-0 hover:bg-canvas">
-                    <td className="sticky left-0 bg-surface px-4 py-3 font-mono text-[13px] text-muted group-hover:bg-canvas">{c.index}</td>
-                    <td className="sticky left-12 max-w-72 bg-surface px-3 py-3 group-hover:bg-canvas">
+                  <tr key={c.id} onClick={() => update({ citation: String(c.index) }, { push: true })} className="group cursor-pointer border-b border-border align-top last:border-0 hover:bg-raised">
+                    <td className="sticky left-0 bg-surface-solid px-4 py-3 font-mono text-[13px] text-muted">{c.index}</td>
+                    <td className="sticky left-12 max-w-72 bg-surface-solid px-3 py-3">
                       <button
                         type="button"
                         onClick={(e) => {

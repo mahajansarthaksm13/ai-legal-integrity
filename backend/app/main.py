@@ -6,7 +6,9 @@ Routes live under /api/v1. The data endpoints here are the real sources the
 verification pipeline (and the frontend's Sources views) will read from.
 """
 
-from contextlib import asynccontextmanager
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
 from datetime import date
 
 from fastapi import FastAPI, HTTPException, Query
@@ -18,10 +20,32 @@ from legal_data.db import connection, init_db
 from legal_data.search import SearchFilters, search
 from legal_data.verify import check_text
 
+from .workspace import purge_expired
+from .workspace import router as workspace_router
+
+log = logging.getLogger(__name__)
+
+
+async def _retention_loop(days: int) -> None:
+    """Delete user uploads older than RETENTION_DAYS now, then hourly."""
+    while True:
+        try:
+            n = await asyncio.to_thread(purge_expired, days)
+            if n:
+                log.info("Retention: deleted %d documents older than %d days", n, days)
+        except Exception:
+            log.exception("Retention cleanup failed")
+        await asyncio.sleep(3600)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    task = asyncio.create_task(_retention_loop(get_settings().retention_days))
     yield
+    task.cancel()
+    with suppress(asyncio.CancelledError):
+        await task
 
 
 app = FastAPI(title="AI Legal Integrity — Data API", version="0.1.0", lifespan=lifespan)
@@ -31,6 +55,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+app.include_router(workspace_router)
 
 
 # ---- models -------------------------------------------------------------

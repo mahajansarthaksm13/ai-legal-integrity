@@ -6,24 +6,25 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "destructive" | 
 export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-white text-black hover:bg-white/85",
-  secondary: "bg-raised text-ink border border-white/10 hover:bg-white/10",
-  ghost: "text-ink hover:bg-white/8",
-  destructive: "bg-unsupported text-black hover:bg-unsupported/90",
-  link: "text-primary hover:underline underline-offset-4 px-0! h-auto!",
-  inverse: "bg-white/10 text-white hover:bg-white/15",
+  primary: "bg-ocean-deep text-pearl font-bold border-2 border-navy shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+  secondary: "bg-pearl text-ink font-semibold border-2 border-navy shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+  ghost: "text-ink font-semibold border-2 border-transparent hover:border-navy hover:bg-silver",
+  destructive: "bg-navy text-pearl font-bold border-2 border-navy shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+  link: "text-primary font-semibold underline decoration-2 underline-offset-4 hover:bg-silver px-0! h-auto!",
+  inverse: "bg-silver text-ink font-semibold border-2 border-navy shadow-brutal-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
 };
 
 const SIZE: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-[13px] gap-1.5",
-  md: "h-9 px-3.5 text-sm gap-2",
-  lg: "h-10 px-4 text-[15px] gap-2",
+  sm: "h-9 px-3.5 text-[13px] gap-1.5",
+  md: "h-10 px-4 text-sm gap-2",
+  lg: "h-11 px-5 text-[15px] gap-2",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {
   return cn(
-    "inline-flex shrink-0 items-center justify-center rounded-control font-medium tracking-[-0.01em] whitespace-nowrap transition-colors",
-    "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+    "inline-flex shrink-0 items-center justify-center rounded-control tracking-[-0.01em] whitespace-nowrap select-none",
+    "transition-[background-color,border-color,transform,box-shadow,translate] duration-100 ease-glass motion-reduce:transform-none",
+    "disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45",
     VARIANT[variant],
     SIZE[size],
     className,

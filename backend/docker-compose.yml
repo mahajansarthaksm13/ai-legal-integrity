@@ -1,0 +1,15 @@
+# Local PostgreSQL 16 + pgvector for development: docker compose up -d
+# then DATABASE_URL=postgresql://legal:legal@localhost:5433/legal_integrity
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: legal
+      POSTGRES_PASSWORD: legal
+      POSTGRES_DB: legal_integrity
+    ports:
+      - "5433:5432"   # 5432 is often taken (WSL or native Postgres)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

@@ -363,4 +363,8 @@ export interface StartVerificationInput {
   inputKind: "file" | "text";
   checkLegalStatus: boolean;
   pageCount?: number | null;
+  /** From uploadDocument, when inputKind is "file". */
+  uploadId?: string;
+  /** Pasted text, when inputKind is "text". */
+  text?: string;
 }

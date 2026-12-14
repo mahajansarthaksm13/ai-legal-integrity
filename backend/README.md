@@ -51,4 +51,51 @@ legal_data/
 app/main.py         FastAPI routes
 ```
 
-The report and verification endpoints the frontend's HTTP adapter expects (`/dashboard`, `/reports`, `/verifications`) belong to the verification pipeline. The pipeline is the next step and will be built on these modules.
+### Workspace (verification pipeline)
+
+`app/workspace.py` serves everything the frontend's HTTP adapter calls: `POST /documents` (PDF/DOCX upload), `POST /verifications` (upload id or pasted text), `GET /verifications/{id}`, `POST /verifications/{id}/cancel`, `/dashboard`, `/reports[/{id}[/claims[/{n}]|/citations]]`, `/sources[/{id}]`, `/activity`, `/search-index`.
+
+`legal_data/pipeline.py` runs each job through the eight stages: extract text → identify claims → parse citations → check them (`verify.py`) → hybrid search for evidence (`search.py`) → judge support → (legal status: no treatment data yet) → store the ReportBundle.
+
+Claims and support use heuristics by default (citation/legal-cue sentences, bge-small cosine ≥ 0.82 supported, ≥ 0.72 partially; below that *Unable to Verify*, never *Unsupported*). Set `LLM_BASE_URL` (+ `LLM_API_KEY`, `LLM_MODEL`) to any OpenAI-compatible endpoint (Groq, Gemini, OpenRouter, Ollama) to have an LLM extract claims and judge support; failures fall back to the heuristics. See `.env.example`.
+
+### Local run with Docker
+
+```bash
+docker compose up -d                       # pgvector on port 5433
+export DATABASE_URL=postgresql://legal:legal@localhost:5433/legal_integrity
+python -m legal_data init && python -m legal_data sc-metadata && python -m legal_data sc-text --years 2024 --limit 200
+uvicorn app.main:app --port 8000
+# frontend: NEXT_PUBLIC_API_MODE=http npm run dev
+```
+
+Environment variables are read from the process environment; `.env` is not loaded automatically.
+
+### Deploy to Hugging Face Space
+
+`Dockerfile` builds the API on `python:3.11-slim`, bakes the bge-small embedding model into the image and serves on port 7860 as uid 1000. Create a Docker Space, push the contents of `backend/` to it, and start its `README.md` with:
+
+```yaml
+---
+title: AI Legal Integrity API
+sdk: docker
+app_port: 7860
+---
+```
+
+Set these under the Space's *Settings → Variables and secrets* (keep `DATABASE_URL` and `LLM_API_KEY` as secrets):
+
+| Name | Value |
+|---|---|
+| `DATABASE_URL` | Neon connection string (`postgresql://…?sslmode=require`) |
+| `CORS_ORIGINS` | Frontend origin(s), comma-separated, e.g. `https://your-app.vercel.app` |
+| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` |
+| `LLM_API_KEY` | Groq API key |
+| `LLM_MODEL` | Groq model id, e.g. `openai/gpt-oss-120b` |
+
+Check it with `GET https://<space>.hf.space/api/v1/health`. Local test of the image:
+
+```bash
+docker build -t legal-api .
+docker run --rm -p 7860:7860 -e DATABASE_URL=postgresql://legal:legal@host.docker.internal:5433/legal_integrity legal-api
+```

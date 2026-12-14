@@ -29,7 +29,7 @@ export function CitationCard({ authority, citation }: { authority: Authority; ci
           ["Text", authority.textNature === "illustrative_summary" ? "Illustrative summary, not the official text" : "Official text"],
         ];
   return (
-    <div className="rounded-card border border-border bg-surface p-4">
+    <div className="glass-plain rounded-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="font-serif text-[17px] leading-snug font-semibold text-ink">{authority.title}</p>
         {authority.isDemo && <DemoBadge />}
@@ -117,8 +117,8 @@ export function CitationCheckTable({ checks }: { checks: CitationCheck[] }) {
                   </span>
                 </span>
               </td>
-              <td className="px-3 py-2 text-ink/85">{check.asCited ?? "—"}</td>
-              <td className="px-3 py-2 text-ink/85">{check.inSource ?? (check.key === "legal_status" && check.result === "pass" ? "No adverse treatment in available sources" : "—")}</td>
+              <td className="px-3 py-2 text-ink">{check.asCited ?? "—"}</td>
+              <td className="px-3 py-2 text-ink">{check.inSource ?? (check.key === "legal_status" && check.result === "pass" ? "No adverse treatment in available sources" : "—")}</td>
             </tr>
           ))}
         </tbody>
@@ -183,7 +183,7 @@ export function LegalStatusPanel({ authority, bundle, sourcesAsOf }: { authority
               aria-hidden
               className={cn(
                 "absolute top-1.5 -left-[21px] size-2.5 rounded-full border-2 border-surface",
-                e.kind === "overruled" ? "bg-unsupported" : e.kind && e.kind !== "followed" ? "bg-partial" : e.kind ? "bg-accent" : "bg-ink/40",
+                e.kind === "overruled" ? "bg-unsupported" : e.kind && e.kind !== "followed" ? "bg-partial" : e.kind ? "bg-accent" : "bg-ink",
               )}
             />
             <p className="text-[13px]">

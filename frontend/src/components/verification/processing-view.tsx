@@ -29,7 +29,7 @@ function StageIcon({ stage }: { stage: ProcessingStage }) {
   switch (stage.state) {
     case "done":
       return (
-        <span className={cn(base, "border-supported bg-supported text-black")}>
+        <span className={cn(base, "border-supported bg-supported text-canvas")}>
           <Check className="size-4" strokeWidth={3} aria-hidden />
         </span>
       );
@@ -41,7 +41,7 @@ function StageIcon({ stage }: { stage: ProcessingStage }) {
       );
     case "failed":
       return (
-        <span className={cn(base, "border-unsupported bg-unsupported text-black")}>
+        <span className={cn(base, "border-unsupported bg-unsupported text-canvas")}>
           <X className="size-4" strokeWidth={3} aria-hidden />
         </span>
       );
@@ -62,7 +62,7 @@ function Pipeline({ job }: { job: Verification }) {
       {job.stages.map((stage, i) => (
         <li key={stage.key} className="relative flex gap-4 pb-5 last:pb-0" aria-current={stage.state === "active" ? "step" : undefined}>
           {i < job.stages.length - 1 && (
-            <span aria-hidden className={cn("absolute top-8 bottom-1 left-[13px] w-0.5", stage.state === "done" ? "bg-supported/50" : "bg-border")} />
+            <span aria-hidden className={cn("absolute top-8 bottom-1 left-[13px] w-0.5", stage.state === "done" ? "bg-supported" : "bg-border")} />
           )}
           <StageIcon stage={stage} />
           <div className="min-w-0 pt-0.5">
@@ -112,12 +112,12 @@ function DiscoveryFeed({ job }: { job: Verification }) {
                   {c.status ? (
                     <StatusBadge status={c.status} size="sm" withTooltip={false} />
                   ) : (
-                    <span className={cn("rounded-full border px-2 py-0.5 text-xs", c.phase === "verifying" ? "border-primary/30 bg-primary-soft text-primary" : "border-border bg-canvas text-muted")}>
+                    <span className={cn("rounded-[3px] border-2 px-2 py-0.5 text-xs", c.phase === "verifying" ? "border-primary bg-primary-soft text-primary" : "border-border bg-canvas text-muted")}>
                       {c.phase === "verifying" ? "Verifying…" : "Awaiting verification"}
                     </span>
                   )}
                 </div>
-                <p className="mt-1 line-clamp-2 text-[13px] text-ink/85">{c.text}</p>
+                <p className="mt-1 line-clamp-2 text-[13px] text-ink">{c.text}</p>
               </motion.li>
             ))}
           </AnimatePresence>
@@ -248,7 +248,7 @@ export function ProcessingView({ jobId }: { jobId: string }) {
       )}
 
       {job.state === "complete" && summary && (
-        <Card className="mb-6 border-supported/30 p-6">
+        <Card className="mb-6 border-supported p-6">
           <h2 className="text-[19px] font-semibold text-ink">Verification complete</h2>
           <p className="mt-1 text-sm text-muted">
             {summary.total} claims identified. {summary.assessed} of {summary.total} could be assessed against available sources ({summary.coverage}% Verification Coverage).
@@ -268,7 +268,7 @@ export function ProcessingView({ jobId }: { jobId: string }) {
       )}
 
       {job.state === "failed" && (
-        <Card className="mb-6 border-unsupported/30">
+        <Card className="mb-6 border-unsupported">
           <ErrorState
             title="Verification could not be completed"
             body={job.error ?? "Verification stopped unexpectedly."}

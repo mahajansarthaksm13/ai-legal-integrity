@@ -36,7 +36,7 @@ export function useClaimKeys(onPrevious: () => void, onNext: () => void, enabled
 }
 
 export function ClaimNavButtons({ onPrevious, onNext, hasPrevious, hasNext }: { onPrevious: () => void; onNext: () => void; hasPrevious: boolean; hasNext: boolean }) {
-  const cls = "inline-flex size-8 items-center justify-center rounded-md border border-border-strong text-ink hover:bg-canvas disabled:opacity-40";
+  const cls = "inline-flex size-8 items-center justify-center rounded-md border border-border-strong text-ink hover:bg-raised";
   return (
     <div className="flex gap-1">
       <Tooltip content="Previous claim (K)">
@@ -71,7 +71,7 @@ function ClaimDrawerHeader({ claim, total, onMove }: { claim: Claim; total: numb
           <Link
             href={`/reports/${bundle.report.id}/claims/${claim.index}`}
             aria-label="Open full page"
-            className="hidden size-8 items-center justify-center rounded-md border border-border-strong text-ink hover:bg-canvas sm:inline-flex"
+            className="hidden size-8 items-center justify-center rounded-md border border-border-strong text-ink hover:bg-raised sm:inline-flex"
           >
             <Maximize2 className="size-4" aria-hidden />
           </Link>
@@ -92,7 +92,7 @@ function ClaimDrawerHeader({ claim, total, onMove }: { claim: Claim; total: numb
             { label: "Export Report", onSelect: () => update({ claim: null, export: "1" }) },
           ]}
         />
-        <DialogClose aria-label="Close claim details, Esc" className="inline-flex size-8 items-center justify-center rounded-md text-muted hover:bg-ink/5 hover:text-ink">
+        <DialogClose aria-label="Close claim details, Esc" className="inline-flex size-8 items-center justify-center rounded-md text-ink hover:bg-raised">
           <X className="size-4" aria-hidden />
         </DialogClose>
       </div>
@@ -145,7 +145,7 @@ export function ReportDrawers() {
                   Citation {citation.index} of {bundle.citations.length} · Used in Claim {bundle.claims.find((c) => c.id === citation.claimId)?.index}
                 </p>
               </div>
-              <DialogClose aria-label="Close citation details, Esc" className="inline-flex size-8 items-center justify-center rounded-md text-muted hover:bg-ink/5 hover:text-ink">
+              <DialogClose aria-label="Close citation details, Esc" className="inline-flex size-8 items-center justify-center rounded-md text-ink hover:bg-raised">
                 <X className="size-4" aria-hidden />
               </DialogClose>
             </div>

@@ -84,3 +84,48 @@ CREATE TABLE IF NOT EXISTS eval_qrels (
     relevance     int NOT NULL,
     PRIMARY KEY (dataset_id, query_id, task, candidate_ref)
 );
+
+-- Workspace: documents submitted for verification, jobs, reports and activity.
+-- Reports keep the whole ReportBundle (frontend domain shape) as JSON.
+CREATE TABLE IF NOT EXISTS documents (
+    id           text PRIMARY KEY,
+    name         text NOT NULL,
+    type         text NOT NULL DEFAULT 'other',
+    format       text NOT NULL,                 -- pdf | docx | text
+    size_bytes   int,
+    page_count   int,
+    uploaded_at  timestamptz NOT NULL DEFAULT now(),
+    raw          bytea,                         -- uploaded file, until text is extracted
+    pages        jsonb                          -- [{number, paragraphs: [...]}]
+);
+
+CREATE TABLE IF NOT EXISTS verifications (
+    id                 text PRIMARY KEY,
+    document_id        text NOT NULL REFERENCES documents(id),
+    input              jsonb NOT NULL,
+    state              text NOT NULL DEFAULT 'queued',   -- queued | processing | complete | failed | cancelled
+    stages             jsonb NOT NULL,
+    current_stage      int NOT NULL DEFAULT 0,
+    discovered_claims  jsonb NOT NULL DEFAULT '[]'::jsonb,
+    started_at         timestamptz NOT NULL DEFAULT now(),
+    completed_at       timestamptz,
+    report_id          text,
+    error              text
+);
+
+CREATE TABLE IF NOT EXISTS reports (
+    id               text PRIMARY KEY,
+    verification_id  text NOT NULL REFERENCES verifications(id),
+    document_id      text NOT NULL REFERENCES documents(id),
+    state            text NOT NULL,
+    verified_at      timestamptz,
+    bundle           jsonb
+);
+
+CREATE TABLE IF NOT EXISTS activity (
+    id         bigserial PRIMARY KEY,
+    kind       text NOT NULL,
+    report_id  text NOT NULL,
+    detail     text NOT NULL,
+    at         timestamptz NOT NULL DEFAULT now()
+);

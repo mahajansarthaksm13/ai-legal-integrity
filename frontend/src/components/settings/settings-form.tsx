@@ -142,7 +142,7 @@ export function SettingsForm({ initial, sourcesAsOf }: { initial: Preferences; s
       </div>
 
       {dirty && (
-        <div className="fixed inset-x-0 bottom-14 z-20 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur lg:bottom-0 lg:left-auto lg:w-[calc(100%-15rem)]">
+        <div className="fixed inset-x-0 bottom-14 z-20 glass-frosted border-t px-4 py-3 lg:bottom-0 lg:left-auto lg:w-[calc(100%-15rem)]">
           <div className="mx-auto flex max-w-6xl items-center justify-end gap-2">
             <p className="mr-auto text-[13px] text-muted">You have unsaved changes.</p>
             <Button variant="ghost" onClick={() => setDraft(saved)}>

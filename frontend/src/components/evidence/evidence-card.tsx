@@ -13,16 +13,16 @@ import type { Authority, Evidence, EvidenceRelationship } from "@/lib/types/doma
 import { cn } from "@/lib/utils/cn";
 
 export const RELATIONSHIP_STYLE: Record<EvidenceRelationship, { chip: string; rail: string }> = {
-  supports: { chip: "bg-supported-bg text-supported border-supported/25", rail: "border-supported" },
-  partially_supports: { chip: "bg-partial-bg text-partial border-partial/25", rail: "border-partial" },
-  contradicts: { chip: "bg-unsupported-bg text-unsupported border-unsupported/25", rail: "border-unsupported" },
-  context: { chip: "bg-unverified-bg text-unverified border-unverified/25", rail: "border-unverified" },
-  supports_overruled: { chip: "bg-unverified-bg text-unverified border-unverified/25 line-through decoration-1", rail: "border-unverified border-dashed" },
+  supports: { chip: "bg-supported-bg text-supported border-supported", rail: "border-supported" },
+  partially_supports: { chip: "bg-partial-bg text-partial border-partial", rail: "border-partial" },
+  contradicts: { chip: "bg-unsupported-bg text-unsupported border-unsupported", rail: "border-unsupported" },
+  context: { chip: "bg-unverified-bg text-unverified border-unverified", rail: "border-unverified" },
+  supports_overruled: { chip: "bg-unverified-bg text-unverified border-unverified line-through decoration-1", rail: "border-unverified border-dashed" },
 };
 
 export function RelationshipChip({ relationship }: { relationship: EvidenceRelationship }) {
   return (
-    <span className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium", RELATIONSHIP_STYLE[relationship].chip)}>
+    <span className={cn("inline-flex items-center rounded-[3px] border-2 px-2 py-0.5 text-xs font-medium", RELATIONSHIP_STYLE[relationship].chip)}>
       {RELATIONSHIP_META[relationship].chip}
     </span>
   );
@@ -83,7 +83,7 @@ export function EvidenceCard({
   };
 
   return (
-    <article id={`evidence-${evidence.id}`} className="scroll-mt-24 rounded-card border border-border bg-surface">
+    <article id={`evidence-${evidence.id}`} className="scroll-mt-24 glass-plain rounded-card">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5">
         <p className="text-[13px] font-semibold text-ink">
           Evidence {position} of {total}
@@ -101,7 +101,7 @@ export function EvidenceCard({
         <figure className={cn("mt-3 border-l-[3px] pl-4", RELATIONSHIP_STYLE[evidence.relationship].rail)}>
           <figcaption className="eyebrow mb-1.5">Source text</figcaption>
           {showContext && previous && (
-            <p className="source-text mb-2 text-ink/60">
+            <p className="source-text mb-2 text-ink">
               <span className="mr-1.5 font-mono text-xs">{previous.label}</span>
               {previous.text}
             </p>
@@ -110,7 +110,7 @@ export function EvidenceCard({
             <HighlightedText text={paragraph?.text ?? ""} highlight={evidence.highlight} />
           </blockquote>
           {showContext && next && (
-            <p className="source-text mt-2 text-ink/60">
+            <p className="source-text mt-2 text-ink">
               <span className="mr-1.5 font-mono text-xs">{next.label}</span>
               {next.text}
             </p>
@@ -120,7 +120,7 @@ export function EvidenceCard({
 
         <div className="mt-3 rounded-md bg-canvas px-3 py-2">
           <p className="eyebrow">System note</p>
-          <p className="mt-0.5 text-[13px] text-ink/80">{evidence.note}</p>
+          <p className="mt-0.5 text-[13px] text-ink">{evidence.note}</p>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -168,7 +168,7 @@ export function QuoteComparison({ asQuoted, inSource, quotedDiff, sourceDiff }: 
     );
   };
   return (
-    <div className="rounded-card border border-partial/30 bg-partial-bg/40 p-4">
+    <div className="rounded-card border border-partial bg-partial-bg p-4">
       <p className="text-[13px] font-semibold text-ink">Quote comparison</p>
       <dl className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
