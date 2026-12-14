@@ -4,6 +4,10 @@
 
 **Minor Project** · Department of `<Your Department>` · `<Your College / University>` · `<Academic Year>`
 
+**Live demo:** [ai-legal-integrity.vercel.app](https://ai-legal-integrity.vercel.app) · API docs: [ai-legal-integrity-api.onrender.com/docs](https://ai-legal-integrity-api.onrender.com/docs)
+
+> Public demo workspace: anyone can see documents verified there, and uploads are deleted after 7 days. Don't upload confidential documents. The free backend sleeps when idle, so the first request after a pause can take 30–60 seconds.
+
 ---
 
 ## Abstract
@@ -121,7 +125,7 @@ Retrieval on AILA 2019 (statute task, 50 queries):
 | LLM claim extraction and status decision (Groq or any OpenAI-compatible API) | Done in code; enabled when `LLM_BASE_URL` is set |
 | Embedding coverage | Partial (loaded subset only) |
 | Legal-status (later treatment) data | Future scope; the stage reports "not available" |
-| Deployment (Vercel + Hugging Face Space + Neon) | In progress |
+| Deployment (Vercel frontend, Render backend, Neon Postgres + pgvector, Groq LLM) | Done — [live](https://ai-legal-integrity.vercel.app) |
 
 ## Project structure
 
