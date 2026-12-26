@@ -2,7 +2,7 @@
 
 *From AI-generated answers to verifiable legal reasoning.*
 
-**Minor Project** · Department of CSE (AI & ML) · MIT Academy Of Engineering · First Year (2025)
+**Minor Project** · Department of CSE (AI & ML) · MIT Academy Of Engineering · Second Year (2026)
 
 **Live demo:** [ai-legal-integrity.vercel.app](https://ai-legal-integrity.vercel.app) · API docs: [ai-legal-integrity-api.onrender.com/docs](https://ai-legal-integrity-api.onrender.com/docs)
 
