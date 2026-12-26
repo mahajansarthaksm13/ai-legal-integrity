@@ -161,14 +161,9 @@ uvicorn app.main:app --port 8000     # http://localhost:8000/docs
 - Full embedding coverage, more judgment years, IL-PCSR and High Court judgments
 - Re-ranking, evaluation of LLM faithfulness, and deployment with CI
 
-## Team
+## Maintained by
 
-| Name | Roll No. | Role |
-|---|---|---|
-| `<Name>` | `<Roll No.>` | `<Role>` |
-| `<Name>` | `<Roll No.>` | `<Role>` |
-
-**Project guide:** `<Guide name>`, `<Designation>`
+Sarthak Mahajan ([@mahajansarthaksm13](https://github.com/mahajansarthaksm13))
 
 ## Responsible use
 
