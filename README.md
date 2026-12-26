@@ -2,7 +2,7 @@
 
 *From AI-generated answers to verifiable legal reasoning.*
 
-**Minor Project** · Department of `<Your Department>` · `<Your College / University>` · `<Academic Year>`
+**Minor Project** · Department of `<Your Department>` · MIT Academy Of Engineering · `<Academic Year>`
 
 **Live demo:** [ai-legal-integrity.vercel.app](https://ai-legal-integrity.vercel.app) · API docs: [ai-legal-integrity-api.onrender.com/docs](https://ai-legal-integrity-api.onrender.com/docs)
 
